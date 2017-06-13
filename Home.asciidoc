@@ -15,7 +15,7 @@ Currently the project comprises two tools:
 
 == Code
 
-* https://github.com/dns-stats/hedgehog[Browse the code on GitHub].
+* https://github.com/dns-stats/dns-stats-compactor[Browse the code on GitHub].
 * How to contribute to dns-stats-compactor.
 
 == Support
