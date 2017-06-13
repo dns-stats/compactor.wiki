@@ -1,0 +1,285 @@
+== Installation
+
+=== Installing from packages
+
+Binary install packages are available from `ppa:dns-stats/compactor` for
+
+* http://releases.ubuntu.com/14.04/[Ubuntu 14.04 LTS 'Trusty Tahr']
+* http://releases.ubuntu.com/16.04/[Ubuntu 16.04 LTS 'Xenial Xerus']
+
+and packages for
+
+* https://www.centos.org/[CentOS 7]
+* https://www.freebsd.org/releases/10.3R/announce.html[FreeBSD 10.3]
+
+are also available.
+
+==== Ubuntu 14.04 LTS 'Trusty Tahr'
+
+_compactor_ and  _inspector_  are supplied in separate packages named
+`dns-stats-compactor` and `dns-stats-inspector`.
+
+===== Pre-requisites
+
+Both the _compactor_ and the _inspector_ use
+https://libtins.github.io/[libtins] for various network related
+functions. There is no suitable pre-pacakged version for Ubuntu Trusty, so
+a package is supplied along with the DNS-STATS packages. This package
+is `libtins3.4_3.4-2ubuntu1_amd64.deb`, and needs to be installed by
+hand.
+
+The following remaining packages are required by either the _compactor_ or the
+_inspector_. They are all available from the standard Trusty package
+repository, and can be installed using `apt`.
+
+[frame=none,grid=none]
+|===
+
+| `cgroup-bin` | `libboost-filesystem1.54.0` | `libboost-iostreams1.54.0`
+| `libboost-log1.54.0` | `libboost-program-options1.54.0` | `libboost-system1.54.0`
+| `libboost-thread1.54.0` | `liblzma5` | `libpcap0.8`
+| `libstdc++6` | `libtcmalloc-minimal4`
+|===
+
+===== Installing
+
+First install the `libtins` pre-requisite package:
+
+----
+$ sudo dpkg --install libtins3.4_3.4-2ubuntu1_amd64.deb
+----
+
+Then the remainder of the pre-requisite packages. Some of the above
+packages, such as the base {cpp} runtime, will be automatically
+installed as a dependency of another package, so not all the above
+packages need to be explicitly listed.
+
+----
+$ sudo apt install cgroup-bin libboost-iostreams1.54.0 libboost-log1.54.0
+libboost-program-options1.54.0 liblzma5 libpcap0.8 libtcmalloc-minimal4
+----
+
+Finally, install the _compactor_ and/or _inspector_ packages.
+
+----
+$ sudo dpkg --install dns-stats-compactor_0.9.28-1_amd64.deb
+dns-stats-inspector_0.9.28-1_amd64.deb
+----
+
+Installing the _compactor_ package will cause the system to attempt to start the
+_compactor_ after the install completes. If this is a first install, the default configuration
+does not specify a capture interface, and so the attempt at starting the _compactor_
+will fail. On upgrade this will result in reduced service disruption as the service
+will start immediately after the upgrade is complete.
+
+==== Ubuntu 16.04 LTS 'Xenial Xerus'
+
+_compactor_ and  _inspector_  are supplied in separate packages named
+`dns-stats-compactor` and `dns-stats-inspector`.
+
+===== Pre-requisites
+
+Both the _compactor_ and the _inspector_ use
+https://libtins.github.io/[libtins] for various network related
+functions. There is no suitable pre-pacakged version for Ubuntu Xenial, so
+a package is supplied along with the DNS-STATS packages. This package
+is `libtins3.4_3.4-2ubuntu1_amd64.deb`, and needs to be installed by
+hand.
+
+The following remaining packages are required by either the _compactor_ or the
+_inspector_. They are all available from the standard Trusty package
+repository, and can be installed using `apt`.
+
+[frame=none,grid=none]
+|===
+
+| `libboost-filesystem1.58.0` | `libboost-iostreams1.58.0`
+| `libboost-log1.58.0` | `libboost-program-options1.58.0` | `libboost-system1.58.0`
+| `libboost-thread1.58.0` | `liblzma5` | `libpcap0.8`
+| `libstdc++6` | `libtcmalloc-minimal4`
+|===
+
+===== Installing
+
+First install the `libtins` pre-requisite package:
+
+----
+$ sudo dpkg --install libtins3.4_3.4-2ubuntu1_amd64.deb
+----
+
+Then the remainder of the pre-requisite packages. Some of the above
+packages, such as the base {cpp} runtime, will be automatically
+installed as a dependency of another package, so not all the above
+packages need to be explicitly listed.
+
+----
+$ sudo apt install libboost-iostreams1.58.0 libboost-log1.58.0
+libboost-program-options1.58.0 liblzma5 libpcap0.8 libtcmalloc-minimal4
+----
+
+Finally, install the _compactor_ and/or _inspector_ packages.
+
+----
+$ sudo dpkg --install dns-stats-compactor_0.9.28-1_amd64.deb
+dns-stats-inspector_0.9.28-1_amd64.deb
+----
+
+Installing the _compactor_ package will cause the system to attempt to start the
+_compactor_ after the install completes. If this is a first install, the default configuration
+does not specify a capture interface, and so the attempt at starting the _compactor_
+will fail. On upgrade this will result in reduced service disruption as the service
+will start immediately after the upgrade is complete.
+
+==== CentOS 7
+
+_compactor_ and  _inspector_  are supplied in separate packages named
+`dns-stats-compactor` and `dns-stats-inspector`.
+
+===== Pre-requisites
+
+Both the _compactor_ and the _inspector_ use
+https://libtins.github.io/[libtins] for various network related
+functions. There is no suitable pre-pacakged version for CentOS 7, so
+a package is supplied along with the DNS-STATS packages. This package
+is `libtins3-3.4-1.x86_64.rpm`, and needs to be installed by
+hand.
+
+===== Installing
+
+
+First install the `libtins` pre-requisite package:
+
+----
+$ sudo rpm --install libtins3-3.1-1-x86_64.rpm
+----
+
+Then the remainder of the pre-requisite packages. Some of the above
+packages, such as the base {cpp} runtime, will be automatically
+installed as a dependency of another package, so not all the above
+packages need to be explicitly listed.
+
+----
+$ sudo yum install boost-iostreams1.60.0 boost-log1.60.0
+boost-program-options1.60.0 xz-libs gperftools-libs libpcap
+----
+
+Finally, install the _compactor_ and/or _inspector_ packages.
+
+----
+$ sudo rpm --install dns-stats-compactor-0.9.28-1.x86_64.rpm
+dns-stats-inspector-0.9.28-1.x86_64.rpm
+----
+
+Unlike Ubuntu systems, CentOS will not attempt to start the _compactor_
+after the install completes.
+
+==== FreeBSD
+
+FreeBSD ports for the _compactor_ and _inspector_ and the pre-requisite
+https://libtins.github.io/[libtins] library are distributed in a
+compressed tarball named `dns-stats-ports` followed by the version,
+for example `dns-stats-ports-0.9.26.tar.gz`.
+
+Unlike the Linux binary packages, a single port installs both the
+_compactor_ and the _inspector_.
+
+===== Pre-requisites
+
+All pre-requisites apart from `libtins` are declared in the ports, and
+are already available in an up-to-date ports tree. They will
+automatically be installed as required.
+
+===== Installing
+
+Install the ports by unpacking the `dns-stats-ports` tarball in the
+ports directory.
+
+----
+# tar -C /usr/ports dns-stats-ports-0.9.26.tar.gz
+----
+
+Then proceed to build and install the `dns-stats` port. This will cause
+all necessary pre-requisites to be compiled and installed.
+
+----
+# cd /usr/ports/dns/dns-stats
+# make install
+----
+
+More information on installing from ports is available in the
+https://www.freebsd.org/doc/handbook/ports-using.html[FreeBSD handbook].
+
+=== Installing from source
+
+The source code is available at: https://github.com/dns-stats/compactor
+
+Release tarballs are also available on github. 
+
+=== Pre-requisites
+
+To build the _compactor_ and _inspector_ from source, the following items
+are required.  They should be available via standard installation repositories
+for most platforms. If not, for information on building pre-requisite items from
+source, see the documentation for those items.
+
+[cols=".^,.^",frame=none,grid=none]
+|===
+
+| `{cpp} compiler` | The _compactor_ and _inspector_ are written in
+  {cpp}. To build them, a {cpp} compiler and tool chain compatible
+  with the 2011 ISO standard, otherwise {cpp}11.
+
+| `boost-log`
+.4+| Several libraries from http://www.boost.org[Boost
+  {cpp}] are required. Depending on your system, it may be possible to
+  install just the build requirements for individual libraries, or it
+  may be more convenient to install all the Boost libraries.
+
+| `boost-program-options`
+
+| `boost-system`
+
+| `boost-thread`
+
+| `liblzma`| The compression library from http://tukaani.org/xz/[XZ utils].
+
+| `libpcap`| Library for capturing network traffic http://www.tcpdump.org/.
+
+| `libtcmalloc-minimal4`| Optionally, on systems such as Linux where
+  it's available, `tcmalloc` from the
+  http://goog-perftools.sourceforge.net/doc/tcmalloc.html[Google
+  performance tools] gives a notable performance boost over standard
+  `glibc` `malloc`. If not present, the build will use the standard
+  system `malloc`.
+
+| `libtins` | Networking functions library. http://libtins.github.io/.
+|===
+
+=== Optionally building documentation
+
+The documentation is built using http://asciidoctor.org/[Asciidoctor], version 1.5.0 or later is required (this may
+require installation using 'gem install asciidoctor' on some platforms).
+
+http://www.stack.nl/~dimitri/doxygen/[Doxygen] documentation is also built if Doxygen is installed.
+
+=== Building and installing
+
+To build the _compactor_ and _inspector_, select the desired branch; for example the
+most recent release branch/tag or the latest development code which is in 'develop'.
+
+----
+$ git checkout v1.0.0
+----
+
+The code uses https://en.wikipedia.org/wiki/GNU_Build_System[GNU Autotools].
+Building and installing follows the usual Autotools process (omit running autogen.sh
+if building from a tarball).
+
+----
+$ ./autogen.sh
+$ ./configure
+$ make
+$ make install
+----
+
+As usual with Autotools, by default the install is to directories under `/usr/local`.

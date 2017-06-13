@@ -1,0 +1,85 @@
+== Overview
+
+=== About
+
+The DNS-STATS Compactor suite is a set of applications for recording the DNS traffic to
+and from a DNS server in a resource-efficient way (using the 
+https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format/[C-DNS format]), and examining the
+captured data.
+
+It was initially developed by Sinodun for ICANN and is now released open source 
+via DNS-STATS under an MPL license, version 2.0. For more information about DNS-STATS and the
+Compactor see the http://dns-stats.org/[DNS-STATS website].
+
+=== DNS-STATS Compactor
+
+The DNS-STATS Compactor suite currently comprises two programs:
+
+* _compactor_. Similar in usage to `tcpdump`, _compactor_ reads
+  traffic from one or more network interfaces and writes selected
+  details to C-DNS and PCAP output files. _compactor_ can also read and convert
+  pre-recorded PCAP files.
+* _inspector_. Converts C-DNS files produced by _compactor_ to PCAP files
+  suitable for direct inspection or input to existing analysis tools.
+
+A typical usage model would be to run a _compactor_ on each nameserver to be
+monitored and upload all the C-DNS files to a central server for processing,
+potentially using the _inspector_ to re-generate PCAP files for analysis. Future
+work will provide a visualisation tool to consume and analyse the C-DNS files directly.
+
+The _compactor_ can be configured to collect a range of data (optionally compressing
+the files on output):
+
+* C-DNS files - containing well formed DNS messages along with ICMP and 
+TCP Reset counts. These files are significantly smaller than PCAPS containing the same
+traffic, see <<C-DNS Format>>.
+* 'Ignored' PCAPS - containing non-DNS and malformed DNS messages from the captured
+traffic.
+* 'Raw' PCAPS - containing all packets from the captured traffic.
+
+// We could add a simple picture here of the architecture
+
+=== C-DNS Format
+
+Traditionally server operators and others wishing to record DNS
+traffic have used network level capture tools such as `tcpdump`. While
+this does produce a complete record of the traffic to and from the
+server, the resulting output files are large. As the files contain a
+lot of repeated data (e.g. server IP and MAC address, common port
+numbers), they compress well, typically reducing in size by an order
+of magnitude. This compression, however, requires notable CPU
+resources to perform.
+
+The DNS-STATS Compactor focuses on the needs of DNS operators capturing data in 
+environments where resources (CPU, Upload bandwidth, etc.) are restricted. 
+It captures traffic using the specialised
+https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format/[C-DNS
+file format]. It should be noted that the C-DNS format is currently
+defined in an Internet Draft and as such is a work in progress with the format
+subject to change. 
+
+NOTE: Releases of the DNS-STATS Compactor will be backwards compatible
+to format changes.
+
+The C-DNS file format is designed for efficiently recording DNS traffic information:
+
+* It records only transport level information likely to be of interest to
+  a DNS operator.
+* By default it records only basic query and response information, but can
+  be configured to record selected additional details up to a full
+  record of the DNS traffic, see <<Configuration>>
+* Performs DNS-specific compression internally to produce files that
+  are an order of magnitude smaller than raw PCAP files. 
+
+NOTE: These files can then be compressed using general purpose compression, producing
+  files that are typically about 30% the size of compressed raw PCAP
+  files, while using about 15% of the CPU resources used by
+  compressing raw PCAP.
+
+=== Support
+
+Issues can be submitted via the issue tracker:
+https://github.com/dns-stats/compactor/issues
+
+A mailing list is available for users:
+https://mm.dns-stats.org/mailman/listinfo/dns-stats-users
