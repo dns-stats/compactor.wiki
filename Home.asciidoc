@@ -1,0 +1,25 @@
+= Welcome to the dns-stats-compactor home page
+
+== What is dns-stats-compactor?
+
+The *dns-stats-compactor* project is a set of tools for creating and working with DNS server traffic recorded in C-DNS files. The C-DNS file format is defined in Internet Draft https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format[draft-ietf-dnsop-dns-capture-format].
+
+*dns-stats-compactor* and the C-DNS file format were developed for https://www.icann.org/[ICANN] by https://www.sinodun.com/[Sinodun IT]. *dns-stats-compactor* is now released as open source under the https://mozilla.org/MPL/2.0/[Mozilla Public License v2.0].
+
+Currently the project comprises two tools:
+
+*  The *compactor* records DNS traffic to C-DNS files. It can either capture traffic from a network device, or convert existing network captures in https://en.wikipedia.org/wiki/Pcap[PCAP] format.
+* The *inspector* reconstructs network traffic from C-DNS files. It outputs a PCAP file with the reconstructed traffic and, optionally, a human-readable text summary of the traffic.
+
+== Documentation
+
+== Code
+
+* https://github.com/dns-stats/hedgehog[Browse the code on GitHub].
+* How to contribute to dns-stats-compactor.
+
+== Support
+
+* Report a bug via the https://github.com/dns-stats/dns-stats-compactor/issues[issue tracker].
+* Request a feature via the https://github.com/dns-stats/dns-stats-compactor/issues[issue tracker].
+* Join the https://mm.dns-stats.org/mailman/listinfo/dns-stats-users[dns-stats-users] mailing list.
