@@ -1,3 +1,0 @@
-= Documentation
-
-https://github.com/dns-stats/dns-stats-compactor/wiki/user-guide.html[User Guide]
