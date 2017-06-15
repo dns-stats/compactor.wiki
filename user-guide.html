@@ -422,6 +422,1800 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <body class="article toc2 toc-left">
 <div id="header">
 <h1>DNS-STATS Compactor User Guide</h1>
+<div class="details">
+<span id="author" class="author">Jim Hague</span><br>
+<span id="email" class="email"><a href="mailto:jim@sinodun.com">jim@sinodun.com</a></span><br>
+<span id="revnumber">version 0.10.0</span>
+</div>
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_overview">1. Overview</a>
+<ul class="sectlevel2">
+<li><a href="#_about">1.1. About</a></li>
+<li><a href="#_dns_stats_compactor">1.2. DNS-STATS Compactor</a></li>
+<li><a href="#_c_dns_format">1.3. C-DNS Format</a></li>
+<li><a href="#_support">1.4. Support</a></li>
+</ul>
+</li>
+<li><a href="#_installation">2. Installation</a>
+<ul class="sectlevel2">
+<li><a href="#_installing_from_packages">2.1. Installing from packages</a>
+<ul class="sectlevel3">
+<li><a href="#_ubuntu_16_04_lts_xenial_xerus">2.1.1. Ubuntu 16.04 LTS 'Xenial Xerus'</a></li>
+</ul>
+</li>
+<li><a href="#_installing_from_source">2.2. Installing from source</a>
+<ul class="sectlevel3">
+<li><a href="#_pre_requisites_2">2.2.1. Pre-requisites</a></li>
+<li><a href="#_optionally_building_documentation">2.2.2. Optionally building documentation</a></li>
+<li><a href="#_building_and_installing">2.2.3. Building and installing</a></li>
+<li><a href="#_building_from_a_git_repository">2.2.4. Building from a git repository</a></li>
+<li><a href="#_building_from_a_release_tarball">2.2.5. Building from a release tarball</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_configuring">3. Configuring</a>
+<ul class="sectlevel2">
+<li><a href="#__em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</a>
+<ul class="sectlevel3">
+<li><a href="#_configuration_file_location">3.1.1. Configuration file location</a></li>
+<li><a href="#_configuration_file_format">3.1.2. Configuration file format</a></li>
+<li><a href="#_configuration_file_options">3.1.3. Configuration file options</a></li>
+</ul>
+</li>
+<li><a href="#_configuring_em_compactor_em_daemon_startup">3.2. Configuring <em>compactor</em> daemon startup</a>
+<ul class="sectlevel3">
+<li><a href="#_linux_with_code_systemd_code">3.2.1. Linux with <code>systemd</code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_running_em_compactor_em">4. Running <em>compactor</em></a>
+<ul class="sectlevel2">
+<li><a href="#_stopping_and_starting_em_compactor_em_daemon">4.1. Stopping and starting <em>compactor</em>  daemon</a>
+<ul class="sectlevel3">
+<li><a href="#_linux_with_code_systemd_code_2">4.1.1. Linux with <code>systemd</code></a></li>
+</ul>
+</li>
+<li><a href="#command-line">4.2. Running <em>compactor</em>  from the command line</a>
+<ul class="sectlevel3">
+<li><a href="#_capturing_network_traffic">4.2.1. Capturing network traffic</a></li>
+<li><a href="#_capturing_from_pcap_files">4.2.2. Capturing from PCAP files</a></li>
+<li><a href="#_capture_permissions">4.2.3. Capture permissions</a></li>
+<li><a href="#_restarting_capture_with_modified_configuration">4.2.4. Restarting capture with modified configuration</a></li>
+<li><a href="#_configuration_file">4.2.5. Configuration file</a></li>
+</ul>
+</li>
+<li><a href="#__em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</a></li>
+<li><a href="#__em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</a>
+<ul class="sectlevel3">
+<li><a href="#_threading">4.4.1. Threading</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#_running_em_inspector_em">5. Running <em>inspector</em></a>
+<ul class="sectlevel2">
+<li><a href="#_reconstructed_pcap_files">5.1. Reconstructed PCAP files</a></li>
+<li><a href="#__em_compactor_em_em_inspector_em_code_info_code_output">5.2. <em>compactor</em>/<em>inspector</em> <code>info</code> output</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_overview">1. Overview</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_about">1.1. About</h3>
+<div class="paragraph">
+<p>The DNS-STATS Compactor project is a suite of applications for
+capturing and working with DNS traffic to a DNS nameserver. It stores
+DNS traffic data in Compacted-DNS (C-DNS), a space-efficient format
+defined in an Internet Draft
+<a href="https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format">draft-ietf-dnsop-dns-capture-format</a>.</p>
+</div>
+<div class="paragraph">
+<p>The project was initially developed for for
+<a href="https://www.icann.org">ICANN</a> by <a href="https://www.sinodun.com">Sinodun IT</a>,
+and is now released via DNS-STATS as an open source project licenced
+under the <a href="https://mozilla.org/MPL/2.0">Mozilla Public License v2.0</a>.</p>
+</div>
+<div class="paragraph">
+<p>For more information about DNS-STATS and the Compactor see the
+<a href="http://dns-stats.org/">DNS-STATS website</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_dns_stats_compactor">1.2. DNS-STATS Compactor</h3>
+<div class="paragraph">
+<p>The DNS-STATS Compactor suite currently comprises two programs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>compactor</em>. Similar in usage to the well-known
+<a href="http://www.tcpdump.org"><em>tcpdump</em></a> utility, <em>compactor</em> reads traffic
+from one or more network interfaces and writes selected details to
+C-DNS and PCAP output files. <em>compactor</em> can also read and convert
+pre-recorded PCAP files.</p>
+</li>
+<li>
+<p><em>inspector</em>. Reconstructs network traffic from C-DNS files produced
+by <em>compactor</em>. It outputs one or more PCAP files suitable for
+direct inspection or input to existing analysis tools. See
+<a href="#_reconstructed_pcap_files">Reconstructed PCAP files</a> for limitations on the reconstruction.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>compactor</em> is resource efficient, and can therefore be co-located
+on a nameserver. Alternatively it can be run on a standalone server
+with access to the network traffic to be recorded.</p>
+</div>
+<div class="paragraph">
+<p><em>compactor</em> can be configured to produce multiple output files from a single
+data source. <em>compactor</em> can optionally compress output files using the popular
+<a href="http://www.gzip.org"><em>gzip</em></a> or <em><a href="https://tukaani.org/xz">_xz</em></a>_ compression schemes.
+The output file types that may be produced are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>C-DNS.  These contain captured DNS traffic, along with some
+ancilliary information, e.g. ICMP and TCP Reset counts. These files
+are significantly smaller than PCAP files containing the same
+traffic.  See <a href="#_c_dns_format">C-DNS Format</a>.</p>
+</li>
+<li>
+<p>'Ignored' traffic. These contain captured non-DNS and malformed DNS packets in PCAP format.</p>
+</li>
+<li>
+<p>'Raw' traffic. These contain all packets in the captured traffic in
+PCAP format. They are similar to files produced by <em>tcpdump</em>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_c_dns_format">1.3. C-DNS Format</h3>
+<div class="paragraph">
+<p>Traditionally server operators and others wishing to record DNS
+traffic have used network level capture tools such as <code>tcpdump</code>. While
+this does produce a complete record of the traffic to and from the
+server, the resulting output files are large. As the files contain a
+lot of repeated data (e.g. server IP and MAC address, common port
+numbers), they compress well, typically reducing in size by an order
+of magnitude. This compression, however, requires notable CPU
+resources to perform.</p>
+</div>
+<div class="paragraph">
+<p>The DNS-STATS Compactor focuses on the needs of DNS operators
+capturing data in environments where resources (CPU, Upload bandwidth,
+etc.) are restricted.  It writes captured traffic using the
+<a href="https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format/">C-DNS
+file format</a>. This format is defined in an Internet Draft, adopted by
+<a href="https://tools.ietf.org/wg/dnsop/">the IETF DNSOP working group</a> in
+November 2016.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The draft is a work in progress, and the format subject to
+change. At the time of writing, the latest version of the draft is
+<a href="https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-02">version
+02</a>.</p>
+</div>
+<div class="paragraph">
+<p><em>compactor</em> writes C-DNS as described in the latest version
+of the draft, with the following changes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The format major version is set to 0.</p>
+</li>
+<li>
+<p>The format minor version is set to 5.</p>
+</li>
+<li>
+<p>A private version ID of 1000 is present.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>inspector</em> reads C-DNS as described all versions of
+the draft, and will continue to be backwards compatible over format
+changes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The current release does not support the following facilities defined in the current draft:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Picosecond timestamps. Only microsecond resolution is supported.</p>
+</li>
+<li>
+<p>Malformed packet data recorded directly into C-DNS.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The C-DNS file format is designed for efficiently recording DNS traffic information:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>It only captures transport level information likely to be of interest to
+a DNS operator.</p>
+</li>
+<li>
+<p>By default it captures only basic query and response information,
+but can optionally capture selected additional details up to the
+entire DNS payload.  See <a href="#_configuring">Configuring</a>.</p>
+</li>
+<li>
+<p>Performs DNS-specific compression internally to produce files that
+are significantly smaller than raw PCAP files.</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>These files can then be compressed using general purpose compression,
+producing files that are typically less than half the size of compressed
+raw PCAP files, while using a fraction of the CPU resources used by
+compressing raw PCAP.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_support">1.4. Support</h3>
+<div class="paragraph">
+<p>Bug reports and feature requests can be submitted via the issue tracker:
+<a href="https://github.com/dns-stats/compactor/issues" class="bare">https://github.com/dns-stats/compactor/issues</a></p>
+</div>
+<div class="paragraph">
+<p>A mailing list is available for users:
+<a href="https://mm.dns-stats.org/mailman/listinfo/dns-stats-users" class="bare">https://mm.dns-stats.org/mailman/listinfo/dns-stats-users</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_installation">2. Installation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_installing_from_packages">2.1. Installing from packages</h3>
+<div class="paragraph">
+<p>Binary install packages are available from a
+<a href="https://launchpad.net">Launchpad</a> PPA (Personal Package Archive)
+<code>ppa:dns-stats/compactor</code> for</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="http://releases.ubuntu.com/16.04/">Ubuntu 16.04 LTS 'Xenial Xerus'</a></p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="_ubuntu_16_04_lts_xenial_xerus">2.1.1. Ubuntu 16.04 LTS 'Xenial Xerus'</h4>
+<div class="paragraph">
+<p><em>compactor</em> and  <em>inspector</em>  are supplied in separate packages named
+<code>dns-stats-compactor</code> and <code>dns-stats-inspector</code>.</p>
+</div>
+<div class="sect4">
+<h5 id="_pre_requisites">2.1.1.1. Pre-requisites</h5>
+<div class="paragraph">
+<p>Both <em>compactor</em> and <em>inspector</em> use
+<a href="https://libtins.github.io/">libtins</a> for various network related
+functions. There is no suitable pre-pacakged version for Ubuntu Xenial, so
+a package is supplied along with the DNS-STATS packages. It will be installed
+as a pre-requisite package automatically.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_installing">2.1.1.2. Installing</h5>
+<div class="paragraph">
+<p>You need first to add the DNS-STATS PPA to your system&#8217;s Software Sources:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>sudo add-apt-repository ppa:dns-stats/compactor
+sudo apt update</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can then install either both of the <code>dns-stats-compactor</code> or
+<code>dns-stats-inspector</code> packages. Their pre-requisite packages will be
+downloaded and installed automatically.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ sudo apt install dns-stats-compactor
+$ sudo apt install dns-stats-inspector</pre>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_post_installation">2.1.1.3. Post-installation</h5>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>After installation <em>compactor</em> can be used <a href="#command-line">from the
+command line</a>, for example for ad-hoc captures or converting PCAP
+capture files.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Whenever the <em>compactor</em> package is installed, the system will attempt
+to start <em>compactor</em> as a service.</p>
+</div>
+<div class="paragraph">
+<p>The first time the <em>compactor</em> package is installed, it installs a
+default configuration file <code>/etc/dns-stats/compactor.conf</code>. This
+default configuration does not specify a capture interface, so the
+attempt at starting <em>compactor</em> as a service will fail.  Before
+using <em>compactor</em> as a service, you need to edit the default
+configuration and at minimum specify a capture interface.</p>
+</div>
+<div class="paragraph">
+<p>When the <em>compactor</em> package is upgraded, any running service is
+stopped for the upgrade and restarted immediately the upgrade is
+complete.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_installing_from_source">2.2. Installing from source</h3>
+<div class="paragraph">
+<p>The source code is available at: <a href="https://github.com/dns-stats/compactor" class="bare">https://github.com/dns-stats/compactor</a></p>
+</div>
+<div class="paragraph">
+<p>Release tarballs are also available on github.</p>
+</div>
+<div class="sect3">
+<h4 id="_pre_requisites_2">2.2.1. Pre-requisites</h4>
+<div class="paragraph">
+<p>To build <em>compactor</em> and <em>inspector</em> from source, the following items
+are required.  They should be available via standard installation repositories
+for most platforms. If not, for information on building pre-requisite items from
+source, see the documentation for those items.</p>
+</div>
+<table class="tableblock frame-none grid-none spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>C++ compiler</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><em>compactor</em> and <em>inspector</em> are written in
+  C++. To build them, a C++ compiler and tool chain compatible
+  with the 2011 ISO standard, otherwise C++11.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-log</code></p></td>
+<td class="tableblock halign-left valign-middle" rowspan="4"><p class="tableblock">Several libraries from <a href="http://www.boost.org">Boost
+  C++</a> are required. Depending on your system, it may be possible to
+  install just the build requirements for individual libraries, or it
+  may be more convenient to install all the Boost libraries.
+  NOTE: <em>compactor</em> and <em>inspector</em> require Boost 1.54 or later.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-program-options</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-system</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-thread</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>liblzma</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The compression library from <a href="http://tukaani.org/xz/">XZ utils</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libpcap</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Library for capturing network traffic <a href="http://www.tcpdump.org/" class="bare">http://www.tcpdump.org/</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtcmalloc-minimal4</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Optionally, on systems such as Linux where
+  it&#8217;s available, <code>tcmalloc</code> from the
+  <a href="http://goog-perftools.sourceforge.net/doc/tcmalloc.html">Google
+  performance tools</a> gives a notable performance boost over standard
+  <code>glibc</code> <code>malloc</code>. If not present, the build will use the standard
+  system <code>malloc</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtins</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Networking functions library. <a href="http://libtins.github.io/" class="bare">http://libtins.github.io/</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_optionally_building_documentation">2.2.2. Optionally building documentation</h4>
+<div class="paragraph">
+<p>The documentation is built using <a href="http://asciidoctor.org/">Asciidoctor</a>, version 1.5.0 or later is required (this may
+require installation using 'gem install asciidoctor' on some platforms).</p>
+</div>
+<div class="paragraph">
+<p><a href="http://www.stack.nl/~dimitri/doxygen/">Doxygen</a> documentation is also built if Doxygen is installed.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_building_and_installing">2.2.3. Building and installing</h4>
+
+</div>
+<div class="sect3">
+<h4 id="_building_from_a_git_repository">2.2.4. Building from a git repository</h4>
+<div class="paragraph">
+<p>To build <em>compactor</em> and <em>inspector</em>, select the desired branch; for example the
+most recent release branch/tag or the latest development code which is in 'develop'.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ git checkout &lt;branch or tag&gt;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The code uses <a href="https://en.wikipedia.org/wiki/GNU_Build_System">GNU Autotools</a>.
+Building and installing requires configuring for the locally installed version
+of Autotool, and then follows the usual Autotools process.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ ./autogen.sh
+$ ./configure
+$ make
+$ make install</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>As usual with Autotools, by default the install is to directories under <code>/usr/local</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_building_from_a_release_tarball">2.2.5. Building from a release tarball</h4>
+<div class="paragraph">
+<p>To build <em>compactor</em> and <em>inspector</em>, unpack the release tarball.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ tar -xvzf dns-stats-compactor-&lt;version&gt;.tar.gz</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The code uses <a href="https://en.wikipedia.org/wiki/GNU_Build_System">GNU Autotools</a>.
+Building and installing follows the usual Autotools process.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ cd dns-stats-compactor-&lt;version&gt;
+$ ./configure
+$ make
+$ make install</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>As usual with Autotools, by default the install is to directories under <code>/usr/local</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_configuring">3. Configuring</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many <em>compactor</em> settings for capturing and storing traffic can be set
+using the <em>compactor</em> configuration file. Additionally, binary package
+installations of <em>compactor</em> install support for running the
+compactor as a daemon, and these typically restrict the system
+resources available to <em>compactor</em> .</p>
+</div>
+<div class="paragraph">
+<p><em>inspector</em>  has no configuration file. Only command line arguments
+can be used to control <em>inspector</em> .</p>
+</div>
+<div class="sect2">
+<h3 id="__em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</h3>
+<div class="sect3">
+<h4 id="_configuration_file_location">3.1.1. Configuration file location</h4>
+<div class="paragraph">
+<p>On startup, <em>compactor</em> attempts to read a configuration file. By
+default this is named <code>compactor.conf</code>, and is located in a
+<code>dns-stats</code> sytem configuration directory.</p>
+</div>
+<div class="paragraph">
+<p>If installed from a binary package on Linux, the configuration file
+will be at <code>/etc/dns-stats/compactor.conf</code>.</p>
+</div>
+<div class="sect4">
+<h5 id="_default_configuration">3.1.1.1. Default configuration</h5>
+<div class="paragraph">
+<p>Both installing via binary packages and installing using the source distribution
+will install a sample <code>compactor.conf</code> configuration
+file. This needs to be edited to specify an interface to collect from,
+but is otherwise configured to collect traffic:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Recording all DNS additional sections</p>
+</li>
+<li>
+<p>Writing C-DNS output compressed with <code>xz</code> compression</p>
+</li>
+<li>
+<p>Naming output files named with the date, time, rotating period and capture interface.</p>
+</li>
+<li>
+<p>A new output file is commenced every 5 minutes.</p>
+</li>
+<li>
+<p>The 'raw' traffic is also recorded to a PCAP output file</p>
+</li>
+<li>
+<p>The 'ignored' traffic is also recorded to a PCAP output file</p>
+</li>
+<li>
+<p>On both Linux the output files are stored under <code>/var/lib/dns-stats</code>
+in subdirectories <code>cdns</code>, <code>pcap/raw</code> and <code>pcap/ignored</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>An alternate path for the configuration file can be specified to the
+compactor using the <strong>-c, --configfile</strong> command line option.</p>
+</div>
+<div class="paragraph">
+<p>All configuration items can also be specified on the command line.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+If an option appears in the configuration file and on the command line, the
+command line setting overrides the configuration file.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_file_format">3.1.2. Configuration file format</h4>
+<div class="paragraph">
+<p>A configuration file is a plain text file with lines in the form <code>option=value</code>. A <code>#</code>
+character introduces a comment that spans until the end of the line. To illustrate,
+here&#8217;s an extract from a possible configuration file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini"># Interface on which to capture traffic.
+interface=eth0
+
+# VLAN IDs to capture. If none specified, all are captured.
+# vlan-id=
+
+# Snap length - limit of bytes in package to capture.
+snaplen=5000
+
+# Enable promiscuous mode.
+promiscuous-mode=true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On the command line, configuration options may be specified in short and long
+forms. In a configuration file, the long form of the option name must be used. So, for
+example, to set the snap length to 64, the configuration file entry must read
+<code>snaplen=64</code>. <code>s=64</code> will not be accepted.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_file_options">3.1.3. Configuration file options</h4>
+<div class="paragraph">
+<p>Full details of the options that may be used in a configuration file
+are in the <em>compactor</em> manual page, <strong>compactor</strong>(1).</p>
+</div>
+<div class="paragraph">
+<p>This section highlights the basic options that need to be set for a typical
+simple collection, and gives a sample of usage of each.</p>
+</div>
+<div class="sect4">
+<h5 id="_capture_from_network">3.1.3.1. Capture from network</h5>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>interface</strong>=<em>arg</em></dt>
+<dd>
+<p>Capture traffic from network interface <em>arg</em>. This argument may be given multiple
+times to allow capture for several interfaces in parallel.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini"># Collect from eth0 and eth1.
+interface=eth0
+interface=eth1</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>vlan-id</strong>=<em>arg</em></dt>
+<dd>
+<p>ID of VLAN to be captured if on a 802.1Q network. The argument may be given
+multiple times to capture from several VLANs. If no <strong>vlan-id</strong> setting is given,
+traffic is captured from all VLANs.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">vlan-id=10</code></pre>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_output_file_patterns">3.1.3.2. Output file patterns</h5>
+<div class="paragraph">
+<p>Output files, C-DNS and PCAP, are named using output file
+patterns. These are made up from a directory path and an output
+filename. So, for example, a PCAP output file might be named
+<code>/tmp/pcap/output.pcap</code>. In this example, <code>/tmp/pcap/</code> is the
+directory path, and <code>output.pcap</code> is the output filename.</p>
+</div>
+<div class="paragraph">
+<p>Output filenames can contain expansion patterns. Expansion patterns
+are introduced by a <code>%</code> character, and are of two basic types, time
+expansions and configuration expansions.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%</code> followed by a single letter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insert a time expansion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{name}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insert the current value of the configuration item <code>name</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%%</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Insert a single <code>%</code> in the output filename.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The full list of letters available in the time expansion, and what
+they expand to, is in the <strong>strftime</strong>(3) manual page. Some of the
+commonly used ones are given below, with expansions for a date and
+time of Monday January 16th 2017 at 13:18:05.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%y</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The year, not including the century.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>17</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%Y</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The year, including the century.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>2017</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%C</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The century part of the year.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%m</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The month as  a decimal number (01-12).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%d</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The day of the month as  a decimal number (01-31).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>16</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%w</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The day of the week as  a decimal number (0-6). Sunday is 0.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%W</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The week number (00-53).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>03</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%H</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The hour (24-hour clock) as a decimal number (00-23).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>13</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%M</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The minute as a decimal number (00-59).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>18</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%S</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The second as a decimal number (00-59).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>05</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Not all configuration items can be used in a configuration expansion. The
+items that can be used are as follows.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{interface1}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the first configured interface. <code>interface2</code> gives the second
+interface, <code>interface3</code> the third and so on.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>eth0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{interface}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The names of all configured interfaces separated by <code>-</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>eth0-eth1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{rotate-period}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The file rotation period, in seconds.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>300</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{snaplen}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The network capture snap length.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>65535</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{query-timeout}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The query timeout, in seconds. If no response to a query arrives by the timeout,
+the query is treated as unanswered.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>5</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{skew-timeout}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The skew timeout, in microseconds. If a response arrives without a query, it is
+held for the timeout period to see if a query arriving just after matches.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{promiscuous-mode}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Outputs <code>1</code> if the network interfaces are in promiscuous mode, <code>0</code>
+otherwise.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{vlan-id1}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ID of the first configured VLAN. <code>vlan-id2</code> gives the second
+configured VLAN ID, <code>vlan-id3</code> the third and so on.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>eth0</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{vlan-id}</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The IDs of all configured VLANs separated by <code>-</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>10-12</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_output_file_options">3.1.3.3. Output file options</h5>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>output</strong>=<em>PATTERN</em></dt>
+<dd>
+<p>Use <em>PATTERN</em> as the template for the file path for the C-DNS output files. If no output
+pattern is given, no output is written.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">output=/tmp/cdns/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.cdns</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Using the above date and time, a rotation period of 300s and
+collecting from interfaces <code>eth0</code> and <code>eth1</code> this will write to
+<code>/tmp/cdns/20170116-131805_300_eth0-eth1.cdns</code>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>xz-output</strong>=<em>arg</em></dt>
+<dd>
+<p>Compress data in the C-DNS output files using xz(1) format. <em>arg</em> may be <code>true</code>
+or <code>1</code> to enable compression, <code>false</code> or <code>0</code> to disable compression.
+If compression is enabled, an extension <code>.xz</code> is added to the output filename.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-output=true</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>xz-preset</strong>=<em>arg</em></dt>
+<dd>
+<p>Compression preset level to use when producing xz(1) C-DNS output. <em>arg</em> must be
+a single digit <code>0</code> to <code>9</code>.  If not specified, the default level is <code>6</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-preset=3</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>raw-pcap</strong>=<em>PATTERN</em></dt>
+<dd>
+<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured to
+file in PCAP format. If no pattern is given, no raw packet output is written.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">raw-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.raw.pcap</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Using the above date and time, a rotation period of 300s and
+collecting from interfaces <code>eth0</code> and <code>eth1</code> this will write to
+<code>/tmp/pcap/20170116-131805_300_eth0-eth1.raw.pcap</code>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>ignored-pcap</strong>=<em>PATTERN</em></dt>
+<dd>
+<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured that
+were not to the configured DNS ports, or were not validly formed DNS packets.
+If no pattern is given, no ignored packet output is written.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">ignored-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.ignored.pcap</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Using the above date and time, a rotation period of 300s and
+collecting from interfaces <code>eth0</code> and <code>eth1</code> this will write to
+<code>/tmp/pcap/20170116-131805_300_eth0-eth1.ignored.pcap</code>.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>xz-pcap</strong>=<em>arg</em></dt>
+<dd>
+<p>Compress data in the PCAP output files using xz(1) format. <em>arg</em> may be <code>true</code>
+or <code>1</code> to enable compression, <code>false</code> or <code>0</code> to disable compression.
+If compression is enabled, an extension <code>.xz</code> is added to the output filename.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-pcap=true</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>xz-preset-pcap</strong>=<em>arg</em></dt>
+<dd>
+<p>Compression preset level to use when producing xz(1) C-DNS output. <em>arg</em> must be
+a single digit <code>0</code> to <code>9</code>.  If not specified, the default level is <code>6</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-preset-pcap=3</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>rotation-period</strong>=<em>SECONDS</em></dt>
+<dd>
+<p>Specify the frequency with which all output file path patterns should be re-examined.
+If the file path has changed, the existing output file is closed and a new one opened
+using the new pattern expansion. The default period is 300 seconds.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">rotation-period=300</code></pre>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>--max-compression-threads</strong> =<em>arg</em></dt>
+<dd>
+<p>Maximum number of threads to use when compressing. Compression uses
+one thread per output file, so this argument gives the number of
+output files that can be compressed simultaneously. <em>arg</em> must be
+<code>1</code> or more.  If not specified, the default number of threads is <code>2</code>.</p>
+</dd>
+</dl>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">max-compression-threads=2</code></pre>
+</div>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_c_dns_options">3.1.3.4. C-DNS options</h5>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>include</strong>=<em>SECTIONS</em></dt>
+<dd>
+<p>Indicate which optional sections should be
+included in the C-DNS output. This argument can be given multiple
+times. By default none of these optional sections are included.</p>
+</dd>
+</dl>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Section name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">query-questions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include second and subsequent QUESTION sections from queries. The first
+  QUESTION section is always recorded.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">query-answers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include ANSWERS data from queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">query-authority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include AUTHORITY data from queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">query-additional</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include ADDITIONAL data from queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">query-all</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include all sections from queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-questions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include second and subsequent QUESTION sections from responses. The first
+  QUESTION section is always recorded.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-answers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include ANSWERS data from responses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-authority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include AUTHORITY data from responses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-additional</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include ADDITIONAL data from responses.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">response-all</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include all sections from queries.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">all</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include all sections from both queries and responses.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">include=all</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configuring_em_compactor_em_daemon_startup">3.2. Configuring <em>compactor</em> daemon startup</h3>
+<div class="paragraph">
+<p>All binary packages of <em>compactor</em> include startup setup allowing
+<em>compactor</em> to be run as a daemon, and possibly started
+automatically on boot.</p>
+</div>
+<div class="paragraph">
+<p>These startup setups may also contain settings constraining the
+compactor&#8217;s use of memory and CPU.</p>
+</div>
+<div class="sect3">
+<h4 id="_linux_with_code_systemd_code">3.2.1. Linux with <code>systemd</code></h4>
+<div class="paragraph">
+<p>By default, <a href="http://releases.ubuntu.com/16.04/">Ubuntu 16.04 LTS 'Xenial
+Xerus'</a> uses <code>systemd</code>.</p>
+</div>
+<div class="sect4">
+<h5 id="_running_as_a_daemon">3.2.1.1. Running as a daemon</h5>
+<div class="paragraph">
+<p>Binary packages for Ubuntu 16.04 include a <code>systemd</code> service file with
+the setup information required to run <em>compactor</em> as a daemon.</p>
+</div>
+<div class="paragraph">
+<p>When installing on Debian-based systems such as Ubuntu, installing the package
+will automatically enable the service and attempt to start <em>compactor</em> , or restart
+it if already running.</p>
+</div>
+<div class="paragraph">
+<p>To enable the service, use the <code>systemctl enable</code> subcommand.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># systemctl enable dns-stats-compactor</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To start or stop the daemon, or request it reload its configuration, use the
+appropriate <code>systemctl</code> subcommand.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_changing_resource_restrictions">3.2.1.2. Changing resource restrictions</h5>
+<div class="paragraph">
+<p>This file includes <code>CPUAffinity</code> and <code>MemoryLimit</code> clauses to restrict
+<em>compactor</em> to particular CPUs and limit its memory usage. In the
+installed service file, these are set to CPU 0 only and 1Gb
+respectively.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">[Service]
+CPUAffinity=0
+MemoryLimit=1G</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To override these, use the <code>systemctl edit</code> subcommand to create a service
+file override unit with an updated version of the above snippet.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_em_compactor_em">4. Running <em>compactor</em></h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_stopping_and_starting_em_compactor_em_daemon">4.1. Stopping and starting <em>compactor</em>  daemon</h3>
+<div class="paragraph">
+<p>If <em>compactor</em>  was installed from a binary package, then once the
+configuration has been set up <em>compactor</em>  can be run as a service or daemon.</p>
+</div>
+<div class="sect3">
+<h4 id="_linux_with_code_systemd_code_2">4.1.1. Linux with <code>systemd</code></h4>
+<div class="paragraph">
+<p>By default, <a href="http://releases.ubuntu.com/16.04/">Ubuntu 16.04 LTS 'Xenial
+Xerus'</a> uses <code>systemd</code>.</p>
+</div>
+<div class="paragraph">
+<p><em>compactor</em>  service is a standard <code>systemd</code> service. It can be manually
+started, stopped and requested to reload its configuration.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre># systemctl start dns-stats-compactor
+# systemctl stop dns-stats-compactor
+# systemctl reload dns-stats-compactor</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Stopping the service is equivalent to manually interrupting a
+capture. See <a href="#_capturing_network_traffic">Capturing network traffic</a>.</p>
+</div>
+<div class="paragraph">
+<p>Requesting the service reloads its configuration is equivalent to a
+manual request for restarting capture. See
+<a href="#_restarting_capture_with_modified_configuration">Restarting capture with modified configuration</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="command-line">4.2. Running <em>compactor</em>  from the command line</h3>
+<div class="paragraph">
+<p><em>compactor</em>  can be run from the command line to either perform
+ad-hoc captures from network interfaces or to convert already captured PCAP files.</p>
+</div>
+<div class="paragraph">
+<p>Full details of available command options are in <em>compactor</em>  manual page,
+<strong>compactor</strong>(1). A summary is available:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor  -h
+Usage: compactor  [options] [capture-file ...]
+Options:
+
+Command options:
+  -h [ --help ]                   show this help message.
+  -v [ --version ]                show version information.
+  -c [ --configfile ] arg         configuration file.
+  -r [ --report-info ] [=arg(=1)] report info (config and stats summary) on
+                                  exit.
+  --debug-dns [=arg(=1)]          print DNS packet details.
+  --debug-qr [=arg(=1)]           print Query/Response match details.
+  -l [ --list-interfaces ]        list all network interfaces.
+
+Configuration:
+  -t [ --rotation-period ] arg (=300)   rotation period for all outputs, in
+                                        seconds.
+  -q [ --query-timeout ] arg (=5)       timeout period for unanswered queries,
+                                        in seconds.
+...(rest of output omitted for brevity)...</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Specifying capture files <em>and</em> a capture interface on the command line is an error.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Options <code>--debug-dns</code> and <code>--debug-qr</code> output human-readable summary
+packet and match data as <em>compactor</em> is running. They are a useful way
+to verify operation.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_capturing_network_traffic">4.2.1. Capturing network traffic</h4>
+<div class="paragraph">
+<p>If at least one network interface is specified
+and <em>compactor</em>  has permission to read from the network,
+<em>compactor</em> will start recording network traffic.</p>
+</div>
+<div class="paragraph">
+<p>For example, to capture traffic on <code>eth0</code> to output <code>capture.cdns</code>, capturing all
+DNS sections and automatically <code>xz</code> compressing the output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -x -o capture.cdns -n all -i eth0</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><em>compactor</em>  will capture traffic until interrupted by a signal, for example
+the user typing Control-C. If the -r option is used then <em>compactor</em> will report
+summary information on exit (configuration and basic statistics).</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If C-DNS compression is enabled, interrupting <em>compactor</em> causes the
+current output C-DNS to be lost. For this reason you are recommended
+to have C-DNS output file rotation enabled when using compression. For
+more details, see <a href="#_c_dns_output_compression">C-DNS output compression</a>.</p>
+</div>
+<div class="paragraph">
+<p>This behaviour is under review.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_capturing_from_pcap_files">4.2.2. Capturing from PCAP files</h4>
+<div class="paragraph">
+<p>Any non-option parameters on the command line are assumed to be PCAP files
+to be used for input to <em>compactor</em> . In this case, any capture interface specified
+in the configuration file is ignored and the PCAP files used as input.</p>
+</div>
+<div class="paragraph">
+<p>So, to convert input PCAP file <code>capture.pcap</code> to output <code>capture.cdns</code>, capturing
+all DNS sections and automatically <code>xz</code> compressing the output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -x -o capture.cdns -n all capture.pcap</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or, using the longer option forms,</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor --xz-output --output capture.cdns --include all capture.pcap</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Some command line options take an optional argument. For example,
+<code>--xz-output</code> can optionally be followed by an explicit value; if none
+is present then <code>true</code> is assumed. This does mean that if one of these
+options is the last option before the PCAP file arguments, the
+compactor can&#8217;t tell that the PCAP file argument is not a (probably
+incorrect) value for the option.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -o capture.cdns -x capture.pcap
+Error: the argument ('capture.pcap') for option '--output' is invalid. Valid choices are 'on|off', 'yes|no', '1|0' and 'true|false'</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In this case, the option argument must be given explicitly.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -o capture.cdns -x true capture.pcap</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_capture_permissions">4.2.3. Capture permissions</h4>
+<div class="paragraph">
+<p>If performing an ad-hoc capture, <em>compactor</em>  must have the necessary
+permissions to allow it to capture traffic from the specified network
+ports. These permissions are operating system dependent, and a full
+discussion is beyond the scope of this guide. The documentation for
+the <code>wireshark</code> tool provides a good introduction
+<a href="https://wiki.wireshark.org/CaptureSetup/CapturePrivileges">when
+discussing permissions for <code>dumpcap</code></a>. For the impatient who have the
+necessary permission, just run <em>compactor</em>  as <code>root</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_restarting_capture_with_modified_configuration">4.2.4. Restarting capture with modified configuration</h4>
+<div class="paragraph">
+<p>If <em>compactor</em>  is performing a capture from the network, it is possible to
+modify settings in the configuration file and have <em>compactor</em>  re-read the
+configuration file. To do so, send the <code>HUP</code> signal to the <em>compactor</em>  process.
+This will stop the current capture, re-read the configuration file, and restart
+capture.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Any options given on the command line will still be applied for
+the restarted capture, and will still over-ride any configuration file value
+for those options.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The process of stopping the current capture, re-reading configuration
+and restarting capture will mean that <em>compactor</em>  will miss some
+network traffic. The amount of time taken to stop, write queued data
+and then restart is heavily dependent on the load on the network at
+the time.</p>
+</div>
+<div class="paragraph">
+<p>If you send a <code>HUP</code> signal to <em>compactor</em>  while it is doing a capture
+from a PCAP file rather than a network capture, the conversion is stopped
+immediately and <em>compactor</em>  exits.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If compression of C-DNS output is enabled, a <code>HUP</code> signal to
+<em>compactor</em> during a capture from a PCAP file have the same effect as
+interrupting <em>compactor</em>, so the current C-DNS output is lost. See
+<a href="#_c_dns_output_compression">C-DNS output compression</a> for details.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_configuration_file">4.2.5. Configuration file</h4>
+<div class="paragraph">
+<p>Remember that when <em>compactor</em>  is installed, either using a binary package
+or using the source distribution, a configuration file is installed with sample
+settings. The sample file specifies output file paths, <code>xz</code> compression on
+C-DNS output and all sections to be captured.</p>
+</div>
+<div class="paragraph">
+<p>Any setting given on <em>compactor</em>  command line automatically over-rides
+any value for that setting in the configuration file.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>-c, --configfile</strong> command line option over-rides the default configuration
+file location. If not using an alternate configuration file, but specifying all the
+compactor options from the command line, it may be wise to explicitly give
+<code>/dev/null</code> as the configuration file, to ensure that no values from the installed
+configuration file are used.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="__em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</h3>
+<div class="paragraph">
+<p><em>compactor</em>  logs some messages to the system log. There are error messages,
+reporting an error within <em>compactor</em> , and also some informational
+messages.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Log type</th>
+<th class="tableblock halign-left valign-top">Message</th>
+<th class="tableblock halign-left valign-top">Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C-DNS overflow. Dropping address event(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An address event is a countable event associated with a client address, such as
+a TCP reset or ICMP event. These are happening faster than <em>compactor</em>  can
+record them, so at least one has been dropped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C-DNS overflow. Dropping query/response(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DNS query/response matches are being generated faster than they can be
+recorded to the C-DNS output. At least one of these matches has been dropped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ignored PCAP overflow. Dropping packet(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">More ignored packets - that is, packets that do not appear to be DNS
+related or which are malformed - are arriving than can be processed
+and recorded to the ignored PCAP output. At least one has been
+dropped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Raw PCAP overflow. Dropping packet(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">More input packets are arriving than can be processed and recorded
+to the raw PCAP output. At least one has been dropped.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total packet count, etc.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Basic statistics on the ongoing network capture requested by the
+<strong>--log-network-stats-period</strong> option.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Starting network capture</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>compactor</em>  is starting a network capture.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Re-reading configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>compactor</em>  has received a <code>HUP</code> signal and is re-reading its configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">INFO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collection interrupted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>compactor</em>  has received a signal requesting termination and is
+  stopping collection.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Other error messages are reporting an internal error.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="__em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</h3>
+<div class="sect3">
+<h4 id="_threading">4.4.1. Threading</h4>
+<div class="paragraph">
+<p><em>compactor</em> is multi-threaded. Packet parsing and query/response
+matching happens on the main thread, while separate threads are
+used for packet capture, to write C-DNS, raw PCAP and ignored PCAP
+outputs.</p>
+</div>
+<div class="paragraph">
+<p>If <code>xz</code> or <code>gzip</code> compression is requested for C-DNS, that compression
+happens in one or more further threads as described below.
+<code>xz</code> or <code>gzip</code> compression in PCAP
+outputs remains in the PCAP output thread because the PCAP format is
+very simple and requires minimal processing overhead. C-DNS, on the
+other hand, requires non-trivial processing to perform the data
+de-duplication before proceeding to general purpose compression.</p>
+</div>
+<div class="paragraph">
+<p>Data is passed between threads using queues with maximum length. If the
+rate of incoming data overwhelms a thread and it can&#8217;t keep up, the data
+is discarded and the discard recorded. As data rates rise, therefore, the
+compactor will keep running but more and more queries will not be
+processed correctly.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+By default, installing <em>compactor</em>  via a binary package and running
+it as a service restricts <em>compactor</em>  to using just one physical
+core. Increasing the number of cores available may, depending on the
+configuration, increase the maximum throughput of <em>compactor</em> .
+</td>
+</tr>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_c_dns_output_compression">4.4.1.1. C-DNS output compression</h5>
+<div class="paragraph">
+<p>The processed used for C-DNS compression is designed for a scenario where
+<em>compactor</em> is outputting data to a C-DNS file that is periodically rotated; that is,
+the existing output file is close and a new output file with a distinct name is started.
+C-DNS output is first written uncompressed to a temporary output file. When the file is
+complete, either at the end of input from a PCAP file being converted, or after a file
+rotation, a new thread is spawned to compress the temporary output file to the final
+compressed C-DNS file. If strong compression is being used, the compression may
+not finished before the next output file is ready for compression, so it may be necessary
+to have two or more compression threads executing simultaneously to keep up. The
+maximum number of compression threads that may be active at any time is set in
+configuration; if the limit is reached, C-DNS output blocks until one of the compression
+threads finishes.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If <em>compactor</em> is interrupted, e.g. by the user typing Control-C, the
+C-DNS output is stopped and all compressing threads are requested to
+abort. In this case all temporary output files and incomplete
+compressed output files are deleted and only completed compressed
+files are retained. This means that all data in the current output
+C-DNS file at the time of the interrupt is lost. This behaviour is
+under review.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>If <em>compactor</em> is requested to reload its configuration via <code>HUP</code>
+signal, existing compression threads are not affected.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_em_inspector_em">5. Running <em>inspector</em></h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><em>inspector</em> is run from the command line to reconstruct network
+traffic in PCAP format from one or more C-DNS files. Each PCAP file
+output may be accompanied by a text <code>info</code> file giving basic
+information on the C-DNS file contents (configuration and basic
+statistics).  Alternatively just the <code>info</code> file can be output with no
+PCAP files.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<code>info</code> files are not part of the C-DNS specification. Their
+contents are specific to this implementation, and are subject to
+change.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Bulk processing can be achieved by writing a custom script to use <em>inspector</em>
+to process the C-DNS files as needed.</p>
+</div>
+<div class="paragraph">
+<p>Full details of available command options are in the <em>inspector</em> manual page,
+<strong>inspector</strong>(1). A summary is available:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ inspector -h
+Usage: inspector [options] [cdns-file [...]]
+Options:
+  -h [ --help ]                show this help message.
+  -v [ --version ]             show version information.
+  -o [ --output ] arg          output file name.
+  -z [ --gzip-output ]         compress PCAP data using gzip. Adds .gz
+                               extension to output file.
+  -y [ --gzip-level ] arg (=6) gzip compression level.
+  -x [ --xz-output ]           compress PCAP data using xz. Adds .xz extension
+                               to output file.
+  -u [ --xz-preset ] arg (=6)  xz compression preset level.
+  -q [ --query-only ]          write only query messages to output.
+  -r [ --report-info ]         report info (config and stats summary) on exit.
+  -I [ --info-only ]           don't generate PCAP output files, only info
+                               files.
+  -R [ --report-only ]         don't write output files, just report info.
+  --debug-qr                   print Query/Response details.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For example, to generate PCAP output corresponding to the DNS traffic
+in <code>capture.cdns</code>, and automatically <code>xz</code> compressing the output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ inspector -x -o capture.pcap capture.cdns</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This generates a compressed PCAP output file,  <code>capture.pcap.xz</code>. It also
+generates <code>capture.pcap.info</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The -q option will only write DNS queries to the output PCAP file.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_reconstructed_pcap_files">5.1. Reconstructed PCAP files</h3>
+<div class="paragraph">
+<p>The PCAP files generated from C-DNS are not an exact reproduction of
+the original capture.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Link information below the IP layer is not preserved. An Ethernet
+wrapper is generated for the packets, but MAC addresses are not
+preserved.</p>
+</li>
+<li>
+<p>Queries and responses over TCP will be generated as a TCP stream,
+but the stream details will not be exactly reproduced.</p>
+</li>
+<li>
+<p>Some effort is made to ensure that label compression matches the
+original, but the details of compression are not recorded in C-DNS
+and so the match is not perfect. For <a href="https://www.knot-dns.cz/">Knot</a>
+and <a href="https://www.nlnetlabs.nl/projects/nsd/">NSD</a> nameservers, the
+error rate is typically in the region of 0.1%. Mismatches are reported as
+'REGENERATION ERRORS' in the <code>info</code> file.</p>
+</li>
+<li>
+<p>IP fragmentation is not preserved.</p>
+</li>
+<li>
+<p>If the original C-DNS did not record all DNS message sections, these
+obviously will not be reproduced.</p>
+</li>
+<li>
+<p>Surplus data at the end of a message is not recorded. A count is
+kept of the number of original packets with surplus data.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="__em_compactor_em_em_inspector_em_code_info_code_output">5.2. <em>compactor</em>/<em>inspector</em> <code>info</code> output</h3>
+<div class="paragraph">
+<p>A typical <code>info</code> file is as follows. The report begins with
+information on <em>compactor</em>  configuration used to capture the data.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>CONFIGURATION:
+  Query timeout        : 5 seconds
+  Skew timeout         : 10 microseconds
+  Snap length          : 65535
+  Max block items      : 5000
+  File rotation period : 300
+  Promiscuous mode     : Off
+  Capture interfaces   :
+  Server addresses     :
+  VLAN IDs             :
+  Filter               :
+  Query options        : Extra questions, Answers, Authorities, Additionals
+  Response options     : Extra questions, Answers, Authorities, Additionals
+  Accept RR types      :
+  Ignore RR types      :</pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+File rotation is an implementation detail of <em>compactor</em>. As
+such, it is not recorded in C-DNS. The value reported by <em>inspector</em>
+is the duration (in seconds) of the data in the C-DNS file.
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>There follows information on the program used to created the C-DNS and the
+host on which it was running.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>COLLECTOR:
+  Collector ID         : dns-stats-compactor 0.10.1
+  Collection host ID   : capturehost</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Then follows some overall statistics on the capture.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>STATISTICS:
+  Total Packets processed                  : 17493
+  Matched DNS query/response pairs (C-DNS) : 8263
+  Unmatched DNS queries            (C-DNS) : 2
+  Unmatched DNS responses          (C-DNS) : 1
+  Malformed DNS packets                    : 2
+  Non-DNS packets                          : 161
+  Out-of-order DNS query/responses         : 0
+  Dropped C-DNS items (overload)           : 0
+  Dropped raw PCAP packets (overload)      : 0
+  Dropped non-DNS packets (overload)       : 0</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>And finally counts of occurrences of various events recorded, and associated
+addresses.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>TCP RESETS:
+  Count:     1  Address: 3502:e3d3:b836:2ec5:5f1e:98ee:38d8:5cba
+
+ICMP DEST UNREACHABLE:
+  Code:  1  Count:     3  Address: 57.98.199.98
+  Code:  3  Count:     1  Address: 46.119.7.172
+  Code:  3  Count:     1  Address: 158.99.9.124
+  Code:  3  Count:     1  Address: 185.158.213.169
+  Code:  3  Count:     1  Address: 192.168.59.90
+  Code:  3  Count:     1  Address: 214.214.142.170
+  Code:  3  Count:     2  Address: 180.243.253.249
+  Code:  3  Count:     3  Address: 39.161.250.99
+  Code: 13  Count:     4  Address: 215.101.68.68
+
+ICMPv6 DEST UNREACHABLE:
+  Code:  1  Count:     4  Address: 3923:96a5:46df:bd71:e9eb:6464:e35:795
+  Code:  1  Count:     7  Address: 3923:96a5:46df:bd71:d2ea:2443:527f:55df
+  Code:  4  Count:     3  Address: 210a:3c44:990b:d1f0:42a9:bc3f:63e1:240a
+
+REGENERATION ERRORS:
+  Incorrect wire size: 11 packets</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Version 0.10.0<br>
+Last updated 2017-06-15 18:21:39 BST
+</div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/styles/github.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/highlight.min.js"></script>

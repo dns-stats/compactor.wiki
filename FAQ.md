@@ -1,0 +1,1 @@
+See the [KNOWN_ISSUES](https://github.com/dns-stats/compactor/KNOWN_ISSUES.txt) file.
