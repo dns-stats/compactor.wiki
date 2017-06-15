@@ -36,3 +36,4 @@ Debian packages are available from [ppa:dns-stats/compactor](https://launchpad.n
 * Report a bug via the [issue tracker](https://github.com/dns-stats/compactor/issues).
 * Request a feature via the [issue tracker](https://github.com/dns-stats/compactor/issues)
 * Join the [dsn-stats-users](https://mm.dns-stats.org/mailman/listinfo/dns-stats-users) mailing list.
+
