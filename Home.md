@@ -13,9 +13,9 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2017-06-16**
+**Update 2017-06-20**
 
-0.10.0: The first open source release of *DNS-STATS Compactor* is now available - version 0.10.0. See the [[Releases]] page for more details. 
+0.10.1: A minor update release of *DNS-STATS Compactor* is now available, correcting minor issues with version 0.10.0. See the [[Releases]] page for more details. 
 
 ### Documentation
 
