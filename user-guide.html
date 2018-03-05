@@ -426,7 +426,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 0.10.1</span>
+<span id="revnumber">version 0.11.0-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -499,8 +499,21 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#_running_em_inspector_em">5. Running <em>inspector</em></a>
 <ul class="sectlevel2">
-<li><a href="#_reconstructed_pcap_files">5.1. Reconstructed PCAP files</a></li>
-<li><a href="#__em_compactor_em_em_inspector_em_code_info_code_output">5.2. <em>compactor</em>/<em>inspector</em> <code>info</code> output</a></li>
+<li><a href="#_pseudo_anonymised_output">5.1. Pseudo-anonymised output</a></li>
+<li><a href="#_reconstructed_pcap_files">5.2. Reconstructed PCAP files</a></li>
+<li><a href="#__em_compactor_em_em_inspector_em_code_info_code_output">5.3. <em>compactor</em>/<em>inspector</em> <code>info</code> output</a></li>
+</ul>
+</li>
+<li><a href="#pseudoanonymisation">Appendix A: Pseudo-anonymisation</a>
+<ul class="sectlevel2">
+<li><a href="#_technical_details">Technical details</a>
+<ul class="sectlevel3">
+<li><a href="#_key_generation_from_passphrase">Key generation from passphrase</a></li>
+<li><a href="#_ipv4_address_pseudo_anonymisation">IPv4 address pseudo-anonymisation</a></li>
+<li><a href="#_ipv6_address_pseudo_anonymisation">IPv6 address pseudo-anonymisation</a></li>
+<li><a href="#_edns_0_client_subnet_pseudo_anonymisation">EDNS(0) Client subnet pseudo-anonymisation</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -560,14 +573,14 @@ with access to the network traffic to be recorded.</p>
 <div class="paragraph">
 <p><em>compactor</em> can be configured to produce multiple output files from a single
 data source. <em>compactor</em> can optionally compress output files using the popular
-<a href="http://www.gzip.org"><em>gzip</em></a> or <em><a href="https://tukaani.org/xz">_xz</em></a>_ compression schemes.
+<a href="http://www.gzip.org"><em>gzip</em></a> or <em><a href="https://tukaani.org/xz">_xz</em></a> compression schemes.
 The output file types that may be produced are:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
 <p>C-DNS.  These contain captured DNS traffic, along with some
-ancilliary information, e.g. ICMP and TCP Reset counts. These files
+ancillary information, e.g. ICMP and TCP Reset counts. These files
 are significantly smaller than PCAP files containing the same
 traffic.  See <a href="#_c_dns_format">C-DNS Format</a>.</p>
 </li>
@@ -875,6 +888,11 @@ source, see the documentation for those items.</p>
 <tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtins</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">Networking functions library. <a href="http://libtins.github.io/" class="bare">http://libtins.github.io/</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>openssl</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Cryptography library, used in pseudo-anonymisation.
+<a href="http://www.openssl.org/" class="bare">http://www.openssl.org/</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2044,6 +2062,10 @@ Options:
   -I [ --info-only ]           don't generate PCAP output files, only info
                                files.
   -R [ --report-only ]         don't write output files, just report info.
+  -k [ --pseudo-anonymisation-key ] arg pseudo-anonymisation key.
+  -P [ --pseudo-anonymisation-passphrase ] arg
+                                        pseudo-anonymisation passphrase.
+  -p [ --pseudo-anonymise ]             pseudo-anonymise output.
   --debug-qr                   print Query/Response details.</pre>
 </div>
 </div>
@@ -2073,7 +2095,41 @@ The -q option will only write DNS queries to the output PCAP file.
 </table>
 </div>
 <div class="sect2">
-<h3 id="_reconstructed_pcap_files">5.1. Reconstructed PCAP files</h3>
+<h3 id="_pseudo_anonymised_output">5.1. Pseudo-anonymised output</h3>
+<div class="paragraph">
+<p><em>inspector</em> output may be optionally pseudo-anonymised (see
+<a href="#pseudoanonymisation">Appendix A</a> for a full description).</p>
+</div>
+<div class="paragraph">
+<p>Briefly, this means that client and server IP addresses in PCAP output are
+pseudo-anonymised, as are all IP addresses in counts of events recorded. IP
+addresses in data returned from server to client are not anonymised. Client IP
+address information sent from the client is pseudo-anonymised provided it occurs
+in locations prescribed in DNS standards.</p>
+</div>
+<div class="paragraph">
+<p>Pseudo-anonymisation of an IP address takes the original address and
+passes it through an encoding mechanism to generate a different address.
+The technical details of the the current implementation are described in
+<a href="#pseudoanonymisation">Appendix A</a>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Pseudo-anonymisation is currently an experimental feature.
+The pseudo-anonymisation services provided and
+the details of the mechanism used are subject to change.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_reconstructed_pcap_files">5.2. Reconstructed PCAP files</h3>
 <div class="paragraph">
 <p>The PCAP files generated from C-DNS are not an exact reproduction of
 the original capture.</p>
@@ -2112,7 +2168,7 @@ kept of the number of original packets with surplus data.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="__em_compactor_em_em_inspector_em_code_info_code_output">5.2. <em>compactor</em>/<em>inspector</em> <code>info</code> output</h3>
+<h3 id="__em_compactor_em_em_inspector_em_code_info_code_output">5.3. <em>compactor</em>/<em>inspector</em> <code>info</code> output</h3>
 <div class="paragraph">
 <p>A typical <code>info</code> file is as follows. The report begins with
 information on <em>compactor</em>  configuration used to capture the data.</p>
@@ -2211,11 +2267,163 @@ REGENERATION ERRORS:
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="pseudoanonymisation">Appendix A: Pseudo-anonymisation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In many jurisdictions IP addresses may, in certain circumstances, be regarded
+as <em>personal data</em> and so data containing IP addresses may be subject to data
+protection laws.</p>
+</div>
+<div class="paragraph">
+<p><em>Pseudo-anonymisation</em> means the processing of personal data in such a way that
+the data can no longer be attributed to a specific data subject without the use
+of additional information. However, it is not intended to preclude any other
+measures of data protection. We do not attempt to provide an exhaustive
+description of <em>pseudo-anonymisation</em> or its limitations here. We recommend that
+any organisation using this facility fully understand the implications of
+sharing pseudo-anonymised data for their own use case and independently verify
+this mechanism meets their needs.</p>
+</div>
+<div class="paragraph">
+<p>This version of the <em>inspector</em> includes an <strong>experimental</strong> facility which
+applies pseudo-anonymisation to some IP addresses in the PCAP and
+other outputs from <em>inspector</em>. To be exact:</p>
+</div>
+<div class="paragraph">
+<p>In PCAP output:
+- Client and server IP addresses in the IP traffic headers.
+- EDNS(0) Client subnet information in DNS queries from the client.</p>
+</div>
+<div class="paragraph">
+<p>In <code>.info</code> output:
+- IP addresses of Address Event Counts.
+- The Server Addresses field</p>
+</div>
+<div class="paragraph">
+<p>IP addresses supplied by the server as answers to queries from clients are not
+pseudo-anonymised. Note that only DNS messages are re-generated in PCAP files
+produced by the <em>inspector</em>, no ICMP or other non-DNS messages are generated.</p>
+</div>
+<div class="paragraph">
+<p><em>inspector</em> is only able to pseudo-anonymise IP addresses within DNS messages in
+records that are defined in the DNS standards. Any IP addresses included in
+non-standard records cannot be reliably distinguished from non-address data, so
+only addresses in standard locations within records can be processed.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+This implementation is experimental and subject to change.
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_technical_details">Technical details</h3>
+<div class="paragraph">
+<p>IP address pseudo-anonymisation is done by encrypting addresses with
+AES-128 using a 16 byte key. That key can be supplied directly, via
+the command line parameter <code>--pseudo-anonymisation-key</code>.
+Alternatively, a key can be generated from a passphrase supplied by
+the <code>--pseudo-anonymisation-passphrase</code> command line parameter.</p>
+</div>
+<div class="paragraph">
+<p>Many, but not all, aspects of the currently implemented pseudo-anonymisation are
+similar to the <a href="https://powerdns.org/ipcipher/"><code>ipcipher</code></a> proposals from
+<a href="https://powerdns.org">PowerDNS</a>. In particular the IPv4 address
+pseudo-anonymisation is quite different.</p>
+</div>
+<div class="sect3">
+<h4 id="_key_generation_from_passphrase">Key generation from passphrase</h4>
+<div class="paragraph">
+<p>The process for generating a key from a passphrase is to apply
+<a href="https://en.wikipedia.org/wiki/PBKDF2">PBKDF2</a> with SHA1 as the hashing
+function, a salt <code>cdnscdnscdnscdns</code>, 50,000 iterations for a 16 byte key.
+See also <a href="https://www.ietf.org/rfc/rfc2898.txt">RFC2898</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_ipv4_address_pseudo_anonymisation">IPv4 address pseudo-anonymisation</h4>
+<div class="paragraph">
+<p>IPv4 address pseudo-anonymisation in <em>inspector</em> is done using the
+following process:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Fill a 16 byte buffer with 4 concatenated copies of the IPv4 address (4 bytes each).</p>
+</li>
+<li>
+<p>Apply AES-128 to the buffer using the key.</p>
+</li>
+<li>
+<p>Use the most significant 4 bytes of the result (i.e. the first 4 bytes in the buffer)
+as the pseudo-anonymised IPv4 address.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_ipv6_address_pseudo_anonymisation">IPv6 address pseudo-anonymisation</h4>
+<div class="paragraph">
+<p>IPv6 address pseudo-anonymisation in <em>inspector</em> is done using the
+following process:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Fill a 16 byte buffer with the IPv6 address.</p>
+</li>
+<li>
+<p>Apply AES-128 to the buffer using the key.</p>
+</li>
+<li>
+<p>Use the result as the pseudo-anonymised IPv6 address.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_edns_0_client_subnet_pseudo_anonymisation">EDNS(0) Client subnet pseudo-anonymisation</h4>
+<div class="paragraph">
+<p>EDNS(0) Client subnet addresses described in
+<a href="https://datatracker.ietf.org/doc/rfc7871/">RFC7871</a> are
+pseudo-anonymised using the following process:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Depending on the address family indicated in the option, construct
+an IPv4 or IPv6 address with its significant bits set to the address bits
+passed in the option and the rest set to 0.</p>
+</li>
+<li>
+<p>Obtain a pseudo-anonymised address based on the constructed address.</p>
+</li>
+<li>
+<p>Set all bits in this address not included in the source prefix length from the
+option to 0.</p>
+</li>
+<li>
+<p>Replace the option address bits with the significant bits from the
+pseudo-anonymised address.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.10.1<br>
-Last updated 2017-06-16 16:04:13 UTC
+Version 0.11.0-rc1<br>
+Last updated 2018-03-05 11:26:11 GMT
 </div>
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/styles/github.min.css">

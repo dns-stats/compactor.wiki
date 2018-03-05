@@ -1,3 +1,15 @@
+### 2018-03-05: v0.11.0-rc1 is released
+
+* _Download_: [dns-stats-compactor-0.11.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.0-rc1.tar.gz)
+* _SHA256_: ```bd8464a57280ef41db9fb6e047b88a4cae332834d60b166484404a374b704e06```
+
+* _Changelog_:
+
+  * Add pseudo-anonymisation of output to inspector.
+  * CBOR - use definite-length items where possible.
+  * Small packet receive optimisation.
+  * Improve detection of malformed EDNS0.
+
 ### 2017-06-20: v0.10.1 is released
 
 * _Download_: [dns-stats-compactor-0.10.1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.10.1.tar.gz)
