@@ -13,12 +13,11 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2018-03-05**
+**Update 2018-03-12**
 
-0.11.0-rc1: The first release candidate for the next major update
-release of *DNS-STATS Compactor* is now available. This release
-introduces an experimental option to pseudo-anonymise output from
-_inspector_. See the [[Releases]] page for more details.
+0.11.0: This release introduces an experimental option to
+pseudo-anonymise output from _inspector_. See the [[Releases]] page
+for more details.
 
 ### Documentation
 

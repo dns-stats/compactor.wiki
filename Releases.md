@@ -1,3 +1,13 @@
+### 2018-03-05: v0.11.0 is released
+
+* _Download_: [dns-stats-compactor-0.11.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.0-rc1.tar.gz)
+* _SHA256_: ```388b5b1ac5d8dd66778e9105a5d08f800e764225c3d2d41316f9896b7f293da1```
+
+* _Changelog_:
+
+  * Document draft version implemented.
+  * Fix documentation internal links.  * Add pseudo-anonymisation of output to inspector.
+
 ### 2018-03-05: v0.11.0-rc1 is released
 
 * _Download_: [dns-stats-compactor-0.11.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.0-rc1.tar.gz)
