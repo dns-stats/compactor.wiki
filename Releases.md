@@ -6,7 +6,8 @@
 * _Changelog_:
 
   * Document draft version implemented.
-  * Fix documentation internal links.  * Add pseudo-anonymisation of output to inspector.
+  * Fix documentation internal links.
+  * Add pseudo-anonymisation of output to inspector.
 
 ### 2018-03-05: v0.11.0-rc1 is released
 
