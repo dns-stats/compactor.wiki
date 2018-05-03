@@ -15,7 +15,7 @@ See [[About]] for more details.
 
 **Update 2018-05-03**
 
-0.11.1: This release introduces support for libtins v4.0. See the [[Releases]] page
+0.11.1-rc1: This release introduces support for libtins v4.0. See the [[Releases]] page
 for more details.
 
 ### Documentation
