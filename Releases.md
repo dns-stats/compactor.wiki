@@ -7,7 +7,7 @@
 
   * Document draft version implemented.
   * Fix documentation internal links.
-  * Add pseudo-anonymisation of output to inspector.### 2018-03-05: v0.11.0 is released
+  * Add pseudo-anonymisation of output to inspector.
 
 ### 2018-03-05: v0.11.0 is released
 
