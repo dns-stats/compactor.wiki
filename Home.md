@@ -13,10 +13,9 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2018-03-12**
+**Update 2018-05-03**
 
-0.11.0: This release introduces an experimental option to
-pseudo-anonymise output from _inspector_. See the [[Releases]] page
+0.11.1: This release introduces support for libtins v4.0. See the [[Releases]] page
 for more details.
 
 ### Documentation
