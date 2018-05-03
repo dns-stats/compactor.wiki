@@ -1,13 +1,13 @@
 ### 2018-05-03: v0.11.1-rc1 is released
 
 * _Download_: [dns-stats-compactor-0.11.1-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.1-rc1.tar.gz)
-* _SHA256_: ```388b5b1ac5d8dd66778e9105a5d08f800e764225c3d2d41316f9896b7f293da1```
+* _SHA256_: ```9bf998620aa0f35f6db69232db44dadde153b596```
 
 * _Changelog_:
 
-  * Document draft version implemented.
-  * Fix documentation internal links.
-  * Add pseudo-anonymisation of output to inspector.
+   * Enable use with libtins v4.0.
+   * Fix potential (but never seen) segfault in response matching.
+   * Check for required tools in test scripts and skip test if not found.
 
 ### 2018-03-05: v0.11.0 is released
 
