@@ -1,7 +1,16 @@
+### 2018-05-08: v0.11.1 is released
+
+* _Download_: [dns-stats-compactor-0.11.1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.1.tar.gz)
+* _SHA256_: ```4f5f9b1e1abc7a5def00efae1cab6a45bedea18646df1ceb6e0d780840a9c17d```
+
+* _Changelog_:
+
+   * Documentation: correct location of compactor configuration file.
+
 ### 2018-05-03: v0.11.1-rc1 is released
 
 * _Download_: [dns-stats-compactor-0.11.1-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.1-rc1.tar.gz)
-* _SHA256_: ```9bf998620aa0f35f6db69232db44dadde153b596```
+* _SHA256_: ```29cfdad756d5dfe5fa7c2807aac2de139b60938ee7d64c5f086f05cc387e8f3c```
 
 * _Changelog_:
 
