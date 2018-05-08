@@ -426,7 +426,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 0.11.1-rc1</span>
+<span id="revnumber">version 0.11.1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -822,7 +822,7 @@ to start <em>compactor</em> as a service.</p>
 </div>
 <div class="paragraph">
 <p>The first time the <em>compactor</em> package is installed, it installs a
-default configuration file <code>/etc/dns-stats/compactor.conf</code>. This
+default configuration file <code>/etc/dns-stats-compactor/compactor.conf</code>. This
 default configuration does not specify a capture interface, so the
 attempt at starting <em>compactor</em> as a service will fail.  Before
 using <em>compactor</em> as a service, you need to edit the default
@@ -861,7 +861,7 @@ source, see the documentation for those items.</p>
 <tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>C++ compiler</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><em>compactor</em> and <em>inspector</em> are written in
-  C++. To build them, a C++ compiler and tool chain compatible
+  C++. Building them requires a C++ compiler and tool chain compatible
   with the 2011 ISO standard, otherwise C++11.</p></td>
 </tr>
 <tr>
@@ -1002,11 +1002,11 @@ can be used to control <em>inspector</em> .</p>
 <div class="paragraph">
 <p>On startup, <em>compactor</em> attempts to read a configuration file. By
 default this is named <code>compactor.conf</code>, and is located in a
-<code>dns-stats</code> sytem configuration directory.</p>
+<code>dns-stats-compactor</code> sytem configuration directory.</p>
 </div>
 <div class="paragraph">
 <p>If installed from a binary package on Linux, the configuration file
-will be at <code>/etc/dns-stats/compactor.conf</code>.</p>
+will be at <code>/etc/dns-stats-compactor/compactor.conf</code>.</p>
 </div>
 <div class="sect4">
 <h5 id="_default_configuration">3.1.1.1. Default configuration</h5>
@@ -1037,7 +1037,7 @@ but is otherwise configured to collect traffic:</p>
 <p>The 'ignored' traffic is also recorded to a PCAP output file</p>
 </li>
 <li>
-<p>On both Linux the output files are stored under <code>/var/lib/dns-stats</code>
+<p>The output files are stored under <code>/var/lib/dns-stats-compactor</code>
 in subdirectories <code>cdns</code>, <code>pcap/raw</code> and <code>pcap/ignored</code>.</p>
 </li>
 </ul>
@@ -2435,7 +2435,7 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.11.1-rc1<br>
+Version 0.11.1<br>
 Last updated 2018-03-05 12:48:04 GMT
 </div>
 </div>
