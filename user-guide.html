@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <!--[if IE]><meta http-equiv="X-UA-Compatible" content="IE=edge"><![endif]-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 1.5.5">
+<meta name="generator" content="Asciidoctor 1.5.6.1">
 <meta name="author" content="DNS-STATS">
 <title>DNS-STATS Compactor User Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
@@ -90,13 +90,12 @@ strong,b{font-weight:bold;line-height:inherit}
 small{font-size:60%;line-height:inherit}
 code{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;font-weight:400;color:rgba(0,0,0,.9)}
 ul,ol,dl{font-size:1em;line-height:1.6;margin-bottom:1.25em;list-style-position:outside;font-family:inherit}
-ul,ol,ul.no-bullet,ol.no-bullet{margin-left:1.5em}
+ul,ol{margin-left:1.5em}
 ul li ul,ul li ol{margin-left:1.25em;margin-bottom:0;font-size:1em}
 ul.square li ul,ul.circle li ul,ul.disc li ul{list-style:inherit}
 ul.square{list-style-type:square}
 ul.circle{list-style-type:circle}
 ul.disc{list-style-type:disc}
-ul.no-bullet{list-style:none}
 ol li ul,ol li ol{margin-left:1.25em;margin-bottom:0}
 dl dt{margin-bottom:.3125em;font-weight:bold}
 dl dd{margin-bottom:1.25em}
@@ -132,7 +131,11 @@ strong strong{font-weight:400}
 kbd{font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;display:inline-block;color:rgba(0,0,0,.8);font-size:.65em;line-height:1.45;background-color:#f7f7f7;border:1px solid #ccc;-webkit-border-radius:3px;border-radius:3px;-webkit-box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em white inset;box-shadow:0 1px 0 rgba(0,0,0,.2),0 0 0 .1em #fff inset;margin:0 .15em;padding:.2em .5em;vertical-align:middle;position:relative;top:-.1em;white-space:nowrap}
 .keyseq kbd:first-child{margin-left:0}
 .keyseq kbd:last-child{margin-right:0}
-.menuseq,.menu{color:rgba(0,0,0,.8)}
+.menuseq,.menuref{color:#000}
+.menuseq b:not(.caret),.menuref{font-weight:inherit}
+.menuseq{word-spacing:-.02em}
+.menuseq b.caret{font-size:1.25em;line-height:.8}
+.menuseq i.caret{font-weight:bold;text-align:center;width:.45em}
 b.button:before,b.button:after{position:relative;top:-1px;font-weight:400}
 b.button:before{content:"[";padding:0 3px 0 2px}
 b.button:after{content:"]";padding:0 2px 0 3px}
@@ -199,7 +202,7 @@ table.tableblock>caption.title{white-space:nowrap;overflow:visible;max-width:0}
 table.tableblock #preamble>.sectionbody>.paragraph:first-of-type p{font-size:inherit}
 .admonitionblock>table{border-collapse:separate;border:0;background:none;width:100%}
 .admonitionblock>table td.icon{text-align:center;width:80px}
-.admonitionblock>table td.icon img{max-width:none}
+.admonitionblock>table td.icon img{max-width:initial}
 .admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
 .admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #ddddd8;color:rgba(0,0,0,.6)}
 .admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
@@ -255,13 +258,13 @@ table.pyhltable .linenodiv{background:none!important;padding-right:0!important}
 table.tableblock{max-width:100%;border-collapse:separate}
 table.tableblock td>.paragraph:last-child p>p:last-child,table.tableblock th>p:last-child,table.tableblock td>p:last-child{margin-bottom:0}
 table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
-table.grid-all th.tableblock,table.grid-all td.tableblock{border-width:0 1px 1px 0}
-table.grid-all tfoot>tr>th.tableblock,table.grid-all tfoot>tr>td.tableblock{border-width:1px 1px 0 0}
-table.grid-cols th.tableblock,table.grid-cols td.tableblock{border-width:0 1px 0 0}
-table.grid-all *>tr>.tableblock:last-child,table.grid-cols *>tr>.tableblock:last-child{border-right-width:0}
-table.grid-rows th.tableblock,table.grid-rows td.tableblock{border-width:0 0 1px 0}
-table.grid-all tbody>tr:last-child>th.tableblock,table.grid-all tbody>tr:last-child>td.tableblock,table.grid-all thead:last-child>tr>th.tableblock,table.grid-rows tbody>tr:last-child>th.tableblock,table.grid-rows tbody>tr:last-child>td.tableblock,table.grid-rows thead:last-child>tr>th.tableblock{border-bottom-width:0}
-table.grid-rows tfoot>tr>th.tableblock,table.grid-rows tfoot>tr>td.tableblock{border-width:1px 0 0 0}
+table.grid-all>thead>tr>.tableblock,table.grid-all>tbody>tr>.tableblock{border-width:0 1px 1px 0}
+table.grid-all>tfoot>tr>.tableblock{border-width:1px 1px 0 0}
+table.grid-cols>*>tr>.tableblock{border-width:0 1px 0 0}
+table.grid-rows>thead>tr>.tableblock,table.grid-rows>tbody>tr>.tableblock{border-width:0 0 1px 0}
+table.grid-rows>tfoot>tr>.tableblock{border-width:1px 0 0 0}
+table.grid-all>*>tr>.tableblock:last-child,table.grid-cols>*>tr>.tableblock:last-child{border-right-width:0}
+table.grid-all>tbody>tr:last-child>.tableblock,table.grid-all>thead:last-child>tr>.tableblock,table.grid-rows>tbody>tr:last-child>.tableblock,table.grid-rows>thead:last-child>tr>.tableblock{border-bottom-width:0}
 table.frame-all{border-width:1px}
 table.frame-sides{border-width:0 1px}
 table.frame-topbot{border-width:1px 0}
@@ -282,10 +285,12 @@ ul li ol{margin-left:1.5em}
 dl dd{margin-left:1.125em}
 dl dd:last-child,dl dd:last-child>:last-child{margin-bottom:0}
 ol>li p,ul>li p,ul dd,ol dd,.olist .olist,.ulist .ulist,.ulist .olist,.olist .ulist{margin-bottom:.625em}
-ul.unstyled,ol.unnumbered,ul.checklist,ul.none{list-style-type:none}
-ul.unstyled,ol.unnumbered,ul.checklist{margin-left:.625em}
-ul.checklist li>p:first-child>.fa-square-o:first-child,ul.checklist li>p:first-child>.fa-check-square-o:first-child{width:1em;font-size:.85em}
-ul.checklist li>p:first-child>input[type="checkbox"]:first-child{width:1em;position:relative;top:1px}
+ul.checklist,ul.none,ol.none,ul.no-bullet,ol.no-bullet,ol.unnumbered,ul.unstyled,ol.unstyled{list-style-type:none}
+ul.no-bullet,ol.no-bullet,ol.unnumbered{margin-left:.625em}
+ul.unstyled,ol.unstyled{margin-left:0}
+ul.checklist{margin-left:.625em}
+ul.checklist li>p:first-child>.fa-square-o:first-child,ul.checklist li>p:first-child>.fa-check-square-o:first-child{width:1.25em;font-size:.8em;position:relative;bottom:.125em}
+ul.checklist li>p:first-child>input[type="checkbox"]:first-child{margin-right:.25em}
 ul.inline{margin:0 auto .625em auto;margin-left:-1.375em;margin-right:0;padding:0;list-style:none;overflow:hidden}
 ul.inline>li{list-style:none;float:left;margin-left:1.375em;display:block}
 ul.inline>li>*{display:block}
@@ -302,7 +307,8 @@ ol.lowergreek{list-style-type:lower-greek}
 td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
 td.hdlist1{font-weight:bold;padding-bottom:1.25em}
 .literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
-.colist>table tr>td:first-of-type{padding:0 .75em;line-height:1}
+.colist>table tr>td:first-of-type{padding:.4em .75em 0 .75em;line-height:1;vertical-align:top}
+.colist>table tr>td:first-of-type img{max-width:initial}
 .colist>table tr>td:last-of-type{padding:.25em 0}
 .thumb,.th{line-height:0;display:inline-block;border:solid 4px #fff;-webkit-box-shadow:0 0 0 1px #ddd;box-shadow:0 0 0 1px #ddd}
 .imageblock.left,.imageblock[style*="float: left"]{margin:.25em .625em 1.25em 0}
@@ -365,6 +371,7 @@ div.unbreakable{page-break-inside:avoid}
 .yellow{color:#bfbf00}
 .yellow-background{background-color:#fafa00}
 span.icon>.fa{cursor:default}
+a span.icon>.fa{cursor:inherit}
 .admonitionblock td.icon [class^="fa icon-"]{font-size:2.5em;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:default}
 .admonitionblock td.icon .icon-note:before{content:"\f05a";color:#19407c}
 .admonitionblock td.icon .icon-tip:before{content:"\f0eb";text-shadow:1px 1px 2px rgba(155,155,0,.8);color:#111}
@@ -426,7 +433,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 0.11.1</span>
+<span id="revnumber">version 0.12.1-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -459,7 +466,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#_configuring">3. Configuring</a>
 <ul class="sectlevel2">
-<li><a href="#__em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</a>
+<li><a href="#_em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</a>
 <ul class="sectlevel3">
 <li><a href="#_configuration_file_location">3.1.1. Configuration file location</a></li>
 <li><a href="#_configuration_file_format">3.1.2. Configuration file format</a></li>
@@ -489,8 +496,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_configuration_file">4.2.5. Configuration file</a></li>
 </ul>
 </li>
-<li><a href="#__em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</a></li>
-<li><a href="#__em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</a>
+<li><a href="#_em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</a></li>
+<li><a href="#_em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</a>
 <ul class="sectlevel3">
 <li><a href="#_threading">4.4.1. Threading</a></li>
 </ul>
@@ -499,9 +506,15 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#_running_em_inspector_em">5. Running <em>inspector</em></a>
 <ul class="sectlevel2">
-<li><a href="#_pseudo_anonymised_output">5.1. Pseudo-anonymised output</a></li>
-<li><a href="#_reconstructed_pcap_files">5.2. Reconstructed PCAP files</a></li>
-<li><a href="#__em_compactor_em_em_inspector_em_code_info_code_output">5.3. <em>compactor</em>/<em>inspector</em> <code>info</code> output</a></li>
+<li><a href="#_templated_text_output">5.1. Templated text output</a>
+<ul class="sectlevel3">
+<li><a href="#_template_format">5.1.1. Template format</a></li>
+<li><a href="#_template_example">5.1.2. Template example</a></li>
+</ul>
+</li>
+<li><a href="#_pseudo_anonymised_output">5.2. Pseudo-anonymised output</a></li>
+<li><a href="#_reconstructed_pcap_files">5.3. Reconstructed PCAP files</a></li>
+<li><a href="#_em_compactor_em_em_inspector_em_code_info_code_output">5.4. <em>compactor</em>/<em>inspector</em> <code>info</code> output</a></li>
 </ul>
 </li>
 <li><a href="#pseudoanonymisation">Appendix A: Pseudo-anonymisation</a>
@@ -578,8 +591,9 @@ pre-recorded PCAP files.</p>
 <p><em>inspector</em>. Reconstructs network traffic from C-DNS files produced
 by <em>compactor</em>. It outputs one or more PCAP files suitable for
 direct inspection or input to existing analysis tools. See
-<a href="#_reconstructed_pcap_files">Reconstructed PCAP files</a> for
-limitations on the reconstruction.</p>
+<a href="#<em>reconstructed_pcap_files">Reconstructed PCAP files</a> for
+limitations on the reconstruction. Alternatively, _inspector</em> can be used
+to convert C-DNS files to text, based on a user-specified template.</p>
 </li>
 </ul>
 </div>
@@ -996,7 +1010,7 @@ resources available to <em>compactor</em> .</p>
 can be used to control <em>inspector</em> .</p>
 </div>
 <div class="sect2">
-<h3 id="__em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</h3>
+<h3 id="_em_compactor_em_configuration_file">3.1. <em>compactor</em> configuration file</h3>
 <div class="sect3">
 <h4 id="_configuration_file_location">3.1.1. Configuration file location</h4>
 <div class="paragraph">
@@ -1073,7 +1087,7 @@ here&#8217;s an extract from a possible configuration file:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini"># Interface on which to capture traffic.
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini"># Interface on which to capture traffic.
 interface=eth0
 
 # VLAN IDs to capture. If none specified, all are captured.
@@ -1116,7 +1130,7 @@ times to allow capture for several interfaces in parallel.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini"># Collect from eth0 and eth1.
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini"># Collect from eth0 and eth1.
 interface=eth0
 interface=eth1</code></pre>
 </div>
@@ -1133,7 +1147,7 @@ traffic is captured from all VLANs.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">vlan-id=10</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">vlan-id=10</code></pre>
 </div>
 </div>
 </div>
@@ -1313,7 +1327,7 @@ pattern is given, no output is written.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">output=/tmp/cdns/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.cdns</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">output=/tmp/cdns/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.cdns</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1333,7 +1347,7 @@ If compression is enabled, an extension <code>.xz</code> is added to the output 
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-output=true</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">xz-output=true</code></pre>
 </div>
 </div>
 <div class="dlist">
@@ -1347,7 +1361,7 @@ a single digit <code>0</code> to <code>9</code>.  If not specified, the default 
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-preset=3</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">xz-preset=3</code></pre>
 </div>
 </div>
 <div class="dlist">
@@ -1361,7 +1375,7 @@ file in PCAP format. If no pattern is given, no raw packet output is written.</p
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">raw-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.raw.pcap</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">raw-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.raw.pcap</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1381,7 +1395,7 @@ If no pattern is given, no ignored packet output is written.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">ignored-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.ignored.pcap</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">ignored-pcap=/tmp/pcap/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.ignored.pcap</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1401,7 +1415,7 @@ If compression is enabled, an extension <code>.xz</code> is added to the output 
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-pcap=true</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">xz-pcap=true</code></pre>
 </div>
 </div>
 <div class="dlist">
@@ -1415,7 +1429,7 @@ a single digit <code>0</code> to <code>9</code>.  If not specified, the default 
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">xz-preset-pcap=3</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">xz-preset-pcap=3</code></pre>
 </div>
 </div>
 <div class="dlist">
@@ -1424,13 +1438,14 @@ a single digit <code>0</code> to <code>9</code>.  If not specified, the default 
 <dd>
 <p>Specify the frequency with which all output file path patterns should be re-examined.
 If the file path has changed, the existing output file is closed and a new one opened
-using the new pattern expansion. The default period is 300 seconds.</p>
+using the new pattern expansion. If the file path has not changed, the pattern
+is re-examined every second until it changes. The default period is 300 seconds.</p>
 </dd>
 </dl>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">rotation-period=300</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">rotation-period=300</code></pre>
 </div>
 </div>
 <div class="dlist">
@@ -1446,7 +1461,7 @@ output files that can be compressed simultaneously. <em>arg</em> must be
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">max-compression-threads=2</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">max-compression-threads=2</code></pre>
 </div>
 </div>
 </div>
@@ -1524,7 +1539,7 @@ times. By default none of these optional sections are included.</p>
 </table>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">include=all</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">include=all</code></pre>
 </div>
 </div>
 </div>
@@ -1581,7 +1596,7 @@ respectively.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-ini" data-lang="ini">[Service]
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[Service]
 CPUAffinity=0
 MemoryLimit=1G</code></pre>
 </div>
@@ -1862,7 +1877,7 @@ configuration file are used.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="__em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</h3>
+<h3 id="_em_compactor_em_log_messages">4.3. <em>compactor</em>  log messages</h3>
 <div class="paragraph">
 <p><em>compactor</em>  logs some messages to the system log. There are error messages,
 reporting an error within <em>compactor</em> , and also some informational
@@ -1938,7 +1953,7 @@ to the raw PCAP output. At least one has been dropped.</p></td>
 </div>
 </div>
 <div class="sect2">
-<h3 id="__em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</h3>
+<h3 id="_em_compactor_em_performance_considerations">4.4. <em>compactor</em>  performance considerations</h3>
 <div class="sect3">
 <h4 id="_threading">4.4.1. Threading</h4>
 <div class="paragraph">
@@ -2027,12 +2042,13 @@ signal, existing compression threads are not affected.</p>
 <h2 id="_running_em_inspector_em">5. Running <em>inspector</em></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><em>inspector</em> is run from the command line to reconstruct network
-traffic in PCAP format from one or more C-DNS files. Each PCAP file
-output may be accompanied by a text <code>info</code> file giving basic
+<p><em>inspector</em> is run from the command line to convert C-DNS from one or more
+C-DNS file to PCAP. Alternatively, it can be used to convert C-DNS to text,
+based on a template file specifying the output for each query/response record.
+Each output file may be accompanied by a text <code>info</code> file giving basic
 information on the C-DNS file contents (configuration and basic
 statistics).  Alternatively just the <code>info</code> file can be output with no
-PCAP files.</p>
+output files.</p>
 </div>
 <div class="admonitionblock important">
 <table>
@@ -2061,25 +2077,38 @@ to process the C-DNS files as needed.</p>
 <pre>$ inspector -h
 Usage: inspector [options] [cdns-file [...]]
 Options:
-  -h [ --help ]                show this help message.
-  -v [ --version ]             show version information.
-  -o [ --output ] arg          output file name.
-  -z [ --gzip-output ]         compress PCAP data using gzip. Adds .gz
-                               extension to output file.
-  -y [ --gzip-level ] arg (=6) gzip compression level.
-  -x [ --xz-output ]           compress PCAP data using xz. Adds .xz extension
-                               to output file.
-  -u [ --xz-preset ] arg (=6)  xz compression preset level.
-  -q [ --query-only ]          write only query messages to output.
-  -r [ --report-info ]         report info (config and stats summary) on exit.
-  -I [ --info-only ]           don't generate PCAP output files, only info
-                               files.
-  -R [ --report-only ]         don't write output files, just report info.
+  -h [ --help ]                         show this help message.
+  -v [ --version ]                      show version information.
+  -o [ --output ] arg                   output file name.
+  -F [ --output-format ] arg            output format. 'pcap' (default) or
+                                        'template'.
+  -t [ --template ] arg                 name of template to use for template
+                                        output.
+  -V [ --value ] arg                    &lt;key&gt;=&lt;value&gt; to substitute in the
+                                        template. This argument can be
+                                        repeated.
+  -g [ --geoip-db-dir ] arg (=/usr/local/var/lib/GeoIP)
+                                        path of directory with the GeoIP
+                                        databases.
+  -z [ --gzip-output ]                  compress output data using gzip. Adds
+                                        .gz extension to output file.
+  -y [ --gzip-level ] arg (=6)          gzip compression level.
+  -x [ --xz-output ]                    compress output data using xz. Adds .xz
+                                        extension to output file.
+  -u [ --xz-preset ] arg (=6)           xz compression preset level.
+  -q [ --query-only ]                   write only query messages to output.
+  -r [ --report-info ]                  report info (config and stats summary)
+                                        on exit.
+  -I [ --info-only ]                    don't generate output data files, only
+                                        info files.
+  -R [ --report-only ]                  don't write output data files, just
+                                        report info.
+  -S [ --stats ]                        report conversion statistics.
   -k [ --pseudo-anonymisation-key ] arg pseudo-anonymisation key.
   -P [ --pseudo-anonymisation-passphrase ] arg
                                         pseudo-anonymisation passphrase.
   -p [ --pseudo-anonymise ]             pseudo-anonymise output.
-  --debug-qr                   print Query/Response details.</pre>
+  --debug-qr                            print Query/Response details.</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2108,15 +2137,198 @@ The -q option will only write DNS queries to the output PCAP file.
 </table>
 </div>
 <div class="sect2">
-<h3 id="_pseudo_anonymised_output">5.1. Pseudo-anonymised output</h3>
+<h3 id="_templated_text_output">5.1. Templated text output</h3>
+<div class="paragraph">
+<p>By default, <em>inspector</em> converts input C-DNS to PCAP. Alternatively, though, it
+can be used to convert input C-DNS to text output based on a text template file.</p>
+</div>
+<div class="sect3">
+<h4 id="_template_format">5.1.1. Template format</h4>
+<div class="sect4">
+<h5 id="_template_data_items">5.1.1.1. Template data items</h5>
+<div class="paragraph">
+<p>The text in the template file specifies what should be output for each query/response
+record in the C-DNS file. Any items in the template enclosed in double braces,
+known as template markers e.g. <code>{{NAME}}</code>,  are replaced with a value <code>NAME</code> from
+the query/response (QR) item. Marker values may also be specified on the command
+line.</p>
+</div>
+<div class="paragraph">
+<p>A full list of query/response template markers is given in
+the <em>inspector</em> manual page, <strong>inspector</strong>(1). The following table gives a selection
+of common markers:</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>client_address</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP address of client as raw bytes, 4 for IPv4, 16 for IPv6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>client_port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port used by client.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>server_address</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP address of server as raw bytes, 4 for IPv4, 16 for IPv6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>server_port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port used by server.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>client_hoplimit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value of query client hoplimit. Blank if no query.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>id</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Query ID, or response ID if no query.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>query_name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QNAME in first Question. Blank if no question.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>query_type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QTYPE in first Question. Blank if no question.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>query_response_has_query</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 if QR contains a query, otherwise 0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>query_response_has_response</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 if QR contains a response, otherwise 0.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>query_response_query_has_question</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 if QR contains a query which has a question, otherwise 0. Blank if no query.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>response_rcode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value of response RCODE. Blank if no response.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>response_delay_nanosecs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nano-seconds between query and response timestamps. 0 if no query or no response.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>timestamp_secs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QR timestamp seconds since epoch.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>timestamp_microsecs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QR timestamp micro-seconds since epoch.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>timestamp_nanosecs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QR timestamp nano-seconds since epoch.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>transport_ipv6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 if the IPv4 used, 0 if IPv4.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>transport_tcp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 if the transport used was TCP, 0 if UDP.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect4">
+<h5 id="_template_marker_modifiers">5.1.1.2. Template marker modifiers</h5>
+<div class="paragraph">
+<p>The text substituted into a template marker may be modified by a marker modifier.
+A marker modifier is a filter that is applied when the template is expanded and
+modifies the value of the marker before it is output. Modifiers are specified by
+following the marker name with a colon and the modifier name,
+e.g. <code>{{client_address:x-ipaddr}}</code>.</p>
+</div>
+<div class="paragraph">
+<p>There is a selection of marker modifiers useful for C-DNS.</p>
+</div>
+<table class="tableblock frame-all grid-all spread">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-cstring</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output binary input data using C string style escapes,  e.g. <code>Hello, world\n\0</code>.  Non-printable characters without a defined  escape are output as <code>\xaa</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-csvescape</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output input data escaping for use with CSV as described in <a href="https://tools.ietf.org/html/rfc4180">RFC4180</a>, e.g. <code>"Hello, ""quotes"""</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-hexstring</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output binary input data as hex characters. A 0 byte is output as <code>\0</code>, all other values as <code>\xaa</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-ipaddr</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output text representation of a IPv4 or IPv6 address, depending on whether  filter input was 4 or 16 bytes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-ip6addr</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output IPv4 or IPv6 address as the IPv6 printable address representation. IPv4  addresses are output as <code>::ffff:192.0.2.25</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-ip6addr-bin</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output IPv4 or IPv6 addresses as a 16 byte binary IPv6 address. IPv4 addresses  are output as <code>0x00000000000000000000ffffc0000219</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-date</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output timestamp in seconds as a date in ISO601 format (YYYY-MM-DD).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>x-datetime</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output timestamp in seconds as a date and time in ISO601 format (YYYY-MM-DD HH:MM:SS).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_template_example">5.1.2. Template example</h4>
+<div class="paragraph">
+<p>The following template file <code>test.tpl</code> outputs a UTC timestamp, a node identifier
+(supplied outside C-DNS), the client address and client port and the query name
+in one query/response as a single record in comma-separated value format (CSV).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>{{timestamp_secs:x-datetime}},{{node}},{{client_address:x-ipaddr}},{{client_port}},{{query_name:x-csvescape}}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When run with input C-DNS file <code>input.cdns</code> using this command line, it produces
+the illustrated sample output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ ./inspector -o - -F template -t ./test.tpl --value node=42 ./input.cdns
+2018-02-07 12:38:10,42,173.253.104.205,37529,www.haokan.party.local
+2018-02-07 12:38:10,42,19.134.250.211,36396,"36.5.84.123, 10.121.88.32, 10.121.87.219"
+2018-02-07 12:38:10,42,242.68.160.159,50139,nllczxstbgfa.local</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pseudo_anonymised_output">5.2. Pseudo-anonymised output</h3>
 <div class="paragraph">
 <p><em>inspector</em> output may be optionally pseudo-anonymised (see
 <a href="#pseudoanonymisation">Appendix A</a> for a full description).</p>
 </div>
 <div class="paragraph">
-<p>Briefly, this means that client and server IP addresses in PCAP output are
-pseudo-anonymised, as are all IP addresses in counts of events recorded. IP
-addresses in data returned from server to client are not anonymised. Client IP
+<p>Briefly, this means that client and server IP addresses in PCAP or templated text
+output are pseudo-anonymised, as are all IP addresses in counts of events recorded.
+IP addresses in data returned from server to client are not anonymised. Client IP
 address information sent from the client is pseudo-anonymised provided it occurs
 in locations prescribed in DNS standards.</p>
 </div>
@@ -2142,7 +2354,7 @@ the details of the mechanism used are subject to change.
 </div>
 </div>
 <div class="sect2">
-<h3 id="_reconstructed_pcap_files">5.2. Reconstructed PCAP files</h3>
+<h3 id="_reconstructed_pcap_files">5.3. Reconstructed PCAP files</h3>
 <div class="paragraph">
 <p>The PCAP files generated from C-DNS are not an exact reproduction of
 the original capture.</p>
@@ -2181,7 +2393,7 @@ kept of the number of original packets with surplus data.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="__em_compactor_em_em_inspector_em_code_info_code_output">5.3. <em>compactor</em>/<em>inspector</em> <code>info</code> output</h3>
+<h3 id="_em_compactor_em_em_inspector_em_code_info_code_output">5.4. <em>compactor</em>/<em>inspector</em> <code>info</code> output</h3>
 <div class="paragraph">
 <p>A typical <code>info</code> file is as follows. The report begins with
 information on <em>compactor</em>  configuration used to capture the data.</p>
@@ -2272,6 +2484,8 @@ ICMPv6 DEST UNREACHABLE:
   Code:  1  Count:     4  Address: 3923:96a5:46df:bd71:e9eb:6464:e35:795
   Code:  1  Count:     7  Address: 3923:96a5:46df:bd71:d2ea:2443:527f:55df
   Code:  4  Count:     3  Address: 210a:3c44:990b:d1f0:42a9:bc3f:63e1:240a
+
+====================
 
 REGENERATION ERRORS:
   Incorrect wire size: 11 packets</pre>
@@ -2435,12 +2649,12 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 0.11.1<br>
-Last updated 2018-03-05 12:48:04 GMT
+Version 0.12.1-rc1<br>
+Last updated 2019-01-07 17:09:17 UTC
 </div>
 </div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/styles/github.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.9.1/highlight.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
 <script>hljs.initHighlighting()</script>
 </body>
 </html>

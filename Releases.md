@@ -1,3 +1,17 @@
+### 2019-01-22: v0.12.1-rc1 is released
+
+* _Download_: [dns-stats-compactor-0.12.1-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.1-rc1.tar.gz)
+* _SHA256_: ```0115b90f3aae9bc8e01a20955926de0914d99b7b2265de6b4458a7f958d486c0```
+
+* _Changelog_:
+
+   * Fix bug stopping pseudo-anonymisation key specification on command line.
+   * Accept PCAP with link type RAW as produced by dnscap.
+   * Add optional file rotation on compactor output when uncompressed output reaches a specified limit.
+   * Add text template inspector output format as alternative to PCAP output.
+   * Small change to .info format when reporting inconsistencies converting C-DNS to PCAP.
+   * Improve error handling on packet decode.
+
 ### 2018-05-08: v0.11.1 is released
 
 * _Download_: [dns-stats-compactor-0.11.1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.11.1.tar.gz)

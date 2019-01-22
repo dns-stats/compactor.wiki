@@ -13,9 +13,9 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2018-05-08**
+**Update 2019-01-22**
 
-0.11.1: This release introduces support for libtins v4.0. See the [[Releases]] page for more details.
+0.12.1-rc1: This release adds templated text output to *inspector*, optional file rotation on output size, and *compactor* now accepts PCAP link type RAW. See the [[Releases]] page for more details.
 
 ### Documentation
 
