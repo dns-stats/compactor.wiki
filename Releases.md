@@ -1,3 +1,14 @@
+### 2019-02-08: v0.12.2 is released
+
+* _Download_: [dns-stats-compactor-0.12.2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.1.tar.gz)
+* _SHA256_: ```3bf5218a2988cd47e04271bfa4d85321bce495720bc6f4a11cd2004db6233706```
+
+* _Changelog_:
+
+   * Bug fix: inspector was not reading query size from C-DNS and reporting 0 for query_size in templates.
+   * Correct response delay field name in test template and add additional template test.
+   * Documentation: Document Geo template modifiers.
+
 ### 2019-02-06: v0.12.1 is released
 
 * _Download_: [dns-stats-compactor-0.12.1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.1.tar.gz)

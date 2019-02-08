@@ -13,9 +13,9 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2019-02-06**
+**Update 2019-02-08**
 
-0.12.1: This release adds templated text output to *inspector*, optional file rotation on output size, and *compactor* now accepts PCAP link type RAW. See the [[Releases]] page for more details.
+0.12.2: This release fixes a 0.12.1 bug reporting query size in templated output and documents template GeoIP modifiers. See the [[Releases]] page for more details.
 
 ### Documentation
 
