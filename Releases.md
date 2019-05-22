@@ -1,3 +1,14 @@
+### 2019-05-22: v0.12.3-rc1 is released
+
+* _Download_: [dns-stats-compactor-0.12.3-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.3-rc1.tar.gz)
+* _SHA256_: ```202104d76f80b589a95970022562145949ce1bf26c9a3c73555b573500f0b981```
+
+* _Changelog_:
+
+   * Add new Geo template modifier for AS netmask.
+   * Improve build speed by building common objects into static library.
+   * Fix spacing bug in inspector error output.
+
 ### 2019-02-08: v0.12.2 is released
 
 * _Download_: [dns-stats-compactor-0.12.2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.1.tar.gz)

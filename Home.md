@@ -13,9 +13,9 @@ See [[About]] for more details.
 
 ### Latest release
 
-**Update 2019-02-08**
+**Update 2019-05-22**
 
-0.12.2: This release fixes a 0.12.1 bug reporting query size in templated output and documents template GeoIP modifiers. See the [[Releases]] page for more details.
+0.12.3-rc1: This release adds a new GeoIP template modifier, rearranges the build to improve build speed and fixes a minor spacing bug in inspector error output. See the [[Releases]] page for more details.
 
 ### Documentation
 
