@@ -2,9 +2,10 @@
 
 The *DNS-STATS Compactor* project is a set of tools for capturing and
 working with DNS server traffic recorded in Compacted-DNS (C-DNS) files. C-DNS is a
-space-efficient file format for storing DNS traffic. It is defined in
-Internet Draft
-[draft-ietf-dnsop-dns-capture-format](https://datatracker.ietf.org/doc/draft-ietf-dnsop-dns-capture-format).
+space-efficient file format for storing DNS traffic. It is defined in [RFC8618](https://tools.ietf.org/html/rfc8618).
+
+**Note that the current Compactor release (0.12) is based on the earlier Internet Draft**
+**[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04). Work is in progress to release a 1.0 version of the Compactor that implements RFC8616.**
 
 *DNS-STATS Compactor* is an open source project licenced under the
 [Mozilla Public License v2.0](https://mozilla.org/MPL/2.0).
