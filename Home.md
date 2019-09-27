@@ -36,25 +36,33 @@ See [[About]] for more details.
 
 0.12.3: This release adds a new GeoIP template modifier, rearranges the build to improve build speed and fixes a minor spacing bug in inspector error output. See the [[Releases]] page for more details.
 
-### Branches
+### Documentation
+
+For the production 0.12 release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.pdf) which includes detailed installation instructions.
+
+Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
+
+Similarly for the 1.0.0-beta 1 release see:
+
+* [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.0.0-beta1.pdf)
+* [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.0.0-beta1.html) 
+
+### Distribution Packages
+
+Debian packages for the production 0.12 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+
+Debian packages for the experimental 1.0.0-beta1 release are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
+
+### Code
+- [Browse the code on GitHub](https://github.com/dns-stats/compactor)
+- [Download the latest release tarball.](https://github.com/dns-stats/compactor/wiki/releases)
+
+#### Branches
 
 As of the 1.0.0-beta1 release `develop` and `master now contain the 1.0 code.
 
 The 0.12 release is maintained from the 0.12 branch.
 
-### Documentation
-
-See the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.pdf) which includes detailed installation instructions.
-
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
-
-### Distribution Packages
-
-Debian packages are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
-
-### Code
-- [Browse the code on GitHub](https://github.com/dns-stats/compactor)
-- [Download the latest release tarball.](https://github.com/dns-stats/compactor/wiki/releases)
 
 ### Support
 
