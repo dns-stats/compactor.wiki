@@ -36,6 +36,12 @@ See [[About]] for more details.
 
 0.12.3: This release adds a new GeoIP template modifier, rearranges the build to improve build speed and fixes a minor spacing bug in inspector error output. See the [[Releases]] page for more details.
 
+### Branches
+
+As of the 1.0.0-beta1 release `develop` and `master now contain the 1.0 code.
+
+The 0.12 release is maintained from the 0.12 branch.
+
 ### Documentation
 
 See the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.pdf) which includes detailed installation instructions.
