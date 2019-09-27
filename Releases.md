@@ -1,3 +1,27 @@
+### 2019-09-27: v1.0.0-beta1 is released
+
+* _Download_: [dns-stats-compactor-1.0.0-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.0.0-beta1.tar.gz)
+* _SHA256_: ```ca1b76777d365af085876f1b45ebf05bf7130c4f9a4a3368d562d87ec2b451f0```
+
+* _Changelog_:
+
+   * Supports C-DNS as described in RFC8618.
+     * compactor writes only C-DNS 1.0 format.
+     * inspector reads C-DNS 1.0 and all previously supported draft formats.
+   * New fine-grained selection of data stored in C-DNS via excluded_fields file.
+     * Previous section 'include' settings are deprecated,
+       and may only be used if excluded_fields file is not specified.
+     * Default values may be supplied to inspector for individual items of data not
+       present in the C-DNS file. A complete set of defaults must be supplied
+       when outputting PCAP.
+   * inspector command line options --info-only and --report-only are
+     deprecated, and replaced with --no-info and --no-output.
+   * Added template items query_response_query_has_no_question
+     and  query_response_response_has_no_question. Item
+     query_response_query_has_question is deprecated.
+   * Addresses stored in C-DNS files may be stored only to a given prefix
+     length, potentially saving storage space.
+
 ### 2019-07-08: v0.12.3 is released
 
 * _Download_: [dns-stats-compactor-0.12.3.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-0.12.3.tar.gz)
