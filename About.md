@@ -5,7 +5,9 @@ working with DNS server traffic recorded in Compacted-DNS (C-DNS) files. C-DNS i
 space-efficient file format for storing DNS traffic. It is defined in [RFC8618](https://tools.ietf.org/html/rfc8618).
 
 **Note that the current Compactor release (0.12) is based on the earlier Internet Draft**
-**[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04). Work is in progress to release a 1.0 version of the Compactor that implements RFC8616.**
+**[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04).**
+
+**Experimental release 1.0.0-beta1 implements RFC8616; the significant changes involved mean it is not currently regarded as suitable for production use.**
 
 The *DNS-STATS Compactor* suite currently comprises two programs:
 
