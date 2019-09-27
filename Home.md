@@ -42,7 +42,7 @@ For the production 0.12 release see the [PDF User Guide](https://github.com/dns-
 
 Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-Similarly for the 1.0.0-beta 1 release see:
+Similarly for the 1.0.0-beta 1 release see (NB: the packages for this version are available from a different ppa, see below):
 
 * [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.0.0-beta1.pdf)
 * [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.0.0-beta1.html) 
