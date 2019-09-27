@@ -59,7 +59,7 @@ Debian packages for the experimental 1.0.0-beta1 release are available from [ppa
 
 #### Branches
 
-As of the 1.0.0-beta1 release `develop` and `master now contain the 1.0 code.
+As of the 1.0.0-beta1 release `develop` and `master` now contain the 1.0 code.
 
 The 0.12 release is maintained from the 0.12 branch.
 
