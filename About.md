@@ -7,7 +7,7 @@ space-efficient file format for storing DNS traffic. It is defined in [RFC8618](
 **Note that the current Compactor release (0.12) is based on the earlier Internet Draft**
 **[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04).**
 
-**Experimental release 1.0.0-beta1 implements RFC8616; the significant changes involved mean it is not currently regarded as suitable for production use.**
+**Experimental release 1.0.0-rc1 implements RFC8616; the significant changes involved mean it is not currently regarded as suitable for production use.**
 
 The *DNS-STATS Compactor* suite currently comprises two programs:
 

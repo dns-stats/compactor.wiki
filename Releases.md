@@ -1,3 +1,13 @@
+### 2020-02-25: v1.0.0-rc1 is released
+
+* _Download_: [dns-stats-compactor-1.0.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.0.0-rc1.tar.gz)
+* _SHA256_: ```5db620528b231c6b0061e94a134e300b6e4119db62f3c155ef752dd47e2797fb```
+
+* _Changelog_:
+
+   * Fix exception decoding IPv6 without transport flags.
+   * Additional filtering in test for newer tshark versions.
+
 ### 2019-09-27: v1.0.0-beta1 is released
 
 * _Download_: [dns-stats-compactor-1.0.0-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.0.0-beta1.tar.gz)
