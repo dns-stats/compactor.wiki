@@ -29,7 +29,7 @@ See [[About]] for more details.
 
 1.0.0: This release supports C-DNS as described in RFC8618. Compactor writes only C-DNS 1.0 format, inspector reads C-DNS 1.0 and all previously supported draft formats. See the [[Releases]] page for more details.
 
-### Documentation
+### Documentation and Installation
 
 For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.pdf) which includes detailed installation instructions.
 
