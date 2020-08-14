@@ -74,7 +74,7 @@ source, see the documentation for those items.
 |   |     |
 | :------------- | :----------|
 | `C++ compiler` | _compactor_ and _inspector_ are written in C++. Building them requires a C++ compiler and tool chain compatible with the 2011 ISO standard, otherwise C++11.|
-|| Several libraries from [Boost C++](http://www.boost.org) are required. Depending on your system, it may be possible to install just the build requirements for individual libraries, or it may be more convenient to install all the Boost libraries. NOTE: _compactor_ and _inspector_ require Boost 1.54 or later.|
+|Boost| Several libraries from [Boost C++](http://www.boost.org) are required. Depending on your system, it may be possible to install just the build requirements for individual libraries, or it may be more convenient to install all the Boost libraries. NOTE: _compactor_ and _inspector_ require Boost 1.54 or later.|
 | `boost-log`||
 | `boost-program-options`||
 | `boost-system`||
