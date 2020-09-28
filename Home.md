@@ -56,3 +56,7 @@ The 0.12 release is maintained from the 0.12 branch.
 * Request a feature via the [issue tracker](https://github.com/dns-stats/compactor/issues)
 * Join the [dns-stats-users](https://mm.dns-stats.org/mailman/listinfo/dns-stats-users) mailing list.
 
+# Contributor
+
+* The [Comcast Innovation Fund](https://innovationfund.comcast.com) generously supported the work of implementing the RFC format in version 1.0 of compactor via a grant.
+
