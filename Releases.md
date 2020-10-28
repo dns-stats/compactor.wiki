@@ -1,3 +1,13 @@
+### 2020-10-27: v1.1.0-beta1 is released
+
+* _Download_: [dns-stats-compactor-1.1.0-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-beta1.tar.gz)
+* _SHA256_: ```b4e96cfa7d791d6774f9a659a1cff82938fc7c43c1fa4409a551859750ad081d```
+
+* _Changelog_:
+
+   * Add custom field of collection end time to block and time
+     section to info file.
+
 ### 2020-03-12: v1.0.0 is released
 
 * _Download_: [dns-stats-compactor-1.0.0.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.0.0.tar.gz)

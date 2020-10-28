@@ -23,6 +23,12 @@ See [[About]] for more details.
 
 ### Latest release
 
+#### Experimental
+
+**Update 2020-10-27**
+
+1.1.0-beta1: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
+
 #### Production
 
 **Update 2020-03-12**
@@ -38,6 +44,8 @@ Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/
 ### Distribution Packages
 
 Debian packages for the production 1.0.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+
+Debian packages for experimental releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
 
 ### Code
 - [Browse the code on GitHub](https://github.com/dns-stats/compactor)
