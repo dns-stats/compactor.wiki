@@ -6,7 +6,7 @@ space-efficient file format for storing DNS traffic. It is defined in [RFC8618](
 
 ### Versions
 
-**Release 1.0.0 implements RFC8616.**
+**Release 1.0.0 implements RFC8618.**
 **The previous Compactor production release (0.12) is based on the earlier Internet Draft**
 **[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04).**
 
