@@ -25,9 +25,9 @@ See [[About]] for more details.
 
 #### Experimental
 
-**Update 2020-10-27**
+**Update 2020-11-26**
 
-1.1.0-beta1: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
+1.1.0-rc1: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
 
 #### Production
 
