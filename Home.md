@@ -6,13 +6,13 @@ space-efficient file format for storing DNS traffic. It is defined in [RFC8618](
 
 ### Versions
 
-**Release 1.0.0 implements RFC8618.**
+**Release 1.0.0 and later implement RFC8618.**
 **The previous Compactor production release (0.12) is based on the earlier Internet Draft**
 **[draft-ietf-dnsop-dns-capture-format-04](https://tools.ietf.org/html/draft-ietf-dnsop-dns-capture-format-04).**
 
 #### Supported Versions
 
-Version 0.12 is now maintained for critical bug fixes only. It will be supported until the 1.1 release is available.
+Version 0.12 is no longer maintained.
 
 ### License
 
@@ -23,17 +23,11 @@ See [[About]] for more details.
 
 ### Latest release
 
-#### Experimental
-
-**Update 2020-11-26**
-
-1.1.0-rc1: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
-
 #### Production
 
-**Update 2020-03-12**
+**Update 2020-12-09**
 
-1.0.0: This release supports C-DNS as described in RFC8618. Compactor writes only C-DNS 1.0 format, inspector reads C-DNS 1.0 and all previously supported draft formats. See the [[Releases]] page for more details.
+1.1.0: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
 
 ### Documentation and Installation
 
@@ -43,7 +37,7 @@ Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/
 
 ### Distribution Packages
 
-Debian packages for the production 1.0.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+Debian packages for the production 1.1.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
 
 Debian packages for experimental releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
 
