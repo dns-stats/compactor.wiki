@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="Asciidoctor 2.0.10">
+<meta name="generator" content="Asciidoctor 2.0.12">
 <meta name="author" content="DNS-STATS">
 <title>DNS-STATS Compactor User Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
@@ -48,7 +48,7 @@ textarea{overflow:auto;vertical-align:top}
 table{border-collapse:collapse;border-spacing:0}
 *,*::before,*::after{-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{font-size:100%}
-body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-weight:400;font-style:normal;line-height:1;position:relative;cursor:auto;tab-size:4;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
+body{background:#fff;color:rgba(0,0,0,.8);padding:0;margin:0;font-family:"Noto Serif","DejaVu Serif",serif;font-weight:400;font-style:normal;line-height:1;position:relative;cursor:auto;tab-size:4;word-wrap:anywhere;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased}
 a:hover{cursor:pointer}
 img,object,embed{max-width:100%;height:auto}
 object,embed{height:100%}
@@ -63,10 +63,8 @@ img{-ms-interpolation-mode:bicubic}
 img,object,svg{display:inline-block;vertical-align:middle}
 textarea{height:auto;min-height:50px}
 select{width:100%}
-.center{margin-left:auto;margin-right:auto}
-.stretch{width:100%}
 .subheader,.admonitionblock td.content>.title,.audioblock>.title,.exampleblock>.title,.imageblock>.title,.listingblock>.title,.literalblock>.title,.stemblock>.title,.openblock>.title,.paragraph>.title,.quoteblock>.title,table.tableblock>.title,.verseblock>.title,.videoblock>.title,.dlist>.title,.olist>.title,.ulist>.title,.qlist>.title,.hdlist>.title{line-height:1.45;color:#7a2518;font-weight:400;margin-top:0;margin-bottom:.25em}
-div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0;direction:ltr}
+div,dl,dt,dd,ul,ol,li,h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6,pre,form,p,blockquote,th,td{margin:0;padding:0}
 a{color:#2156a5;text-decoration:underline;line-height:inherit}
 a:hover,a:focus{color:#1d4b8f}
 a img{border:0}
@@ -106,19 +104,22 @@ h1{font-size:2.75em}
 h2{font-size:2.3125em}
 h3,#toctitle,.sidebarblock>.content>.title{font-size:1.6875em}
 h4{font-size:1.4375em}}
-table{background:#fff;margin-bottom:1.25em;border:solid 1px #dedede}
+table{background:#fff;margin-bottom:1.25em;border:solid 1px #dedede;word-wrap:normal}
 table thead,table tfoot{background:#f7f8f7}
 table thead tr th,table thead tr td,table tfoot tr th,table tfoot tr td{padding:.5em .625em .625em;font-size:inherit;color:rgba(0,0,0,.8);text-align:left}
 table tr th,table tr td{padding:.5625em .625em;font-size:inherit;color:rgba(0,0,0,.8)}
 table tr.even,table tr.alt{background:#f8f8f7}
-table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{display:table-cell;line-height:1.6}
+table thead tr th,table tfoot tr th,table tbody tr td,table tr td,table tfoot tr td{line-height:1.6}
 h1,h2,h3,#toctitle,.sidebarblock>.content>.title,h4,h5,h6{line-height:1.2;word-spacing:-.05em}
 h1 strong,h2 strong,h3 strong,#toctitle strong,.sidebarblock>.content>.title strong,h4 strong,h5 strong,h6 strong{font-weight:400}
+.center{margin-left:auto;margin-right:auto}
+.stretch{width:100%}
 .clearfix::before,.clearfix::after,.float-group::before,.float-group::after{content:" ";display:table}
 .clearfix::after,.float-group::after{clear:both}
-:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;-webkit-border-radius:4px;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed;word-wrap:break-word}
-:not(pre)>code.nobreak{word-wrap:normal}
-:not(pre)>code.nowrap{white-space:nowrap}
+:not(pre).nobreak{word-wrap:normal}
+:not(pre).nowrap{white-space:nowrap}
+:not(pre).pre-wrap{white-space:pre-wrap}
+:not(pre):not([class^=L])>code{font-size:.9375em;font-style:normal!important;letter-spacing:0;padding:.1em .5ex;word-spacing:-.15em;background:#f7f7f8;-webkit-border-radius:4px;border-radius:4px;line-height:1.45;text-rendering:optimizeSpeed}
 pre{color:rgba(0,0,0,.9);font-family:"Droid Sans Mono","DejaVu Sans Mono",monospace;line-height:1.45;text-rendering:optimizeSpeed}
 pre code,pre pre{color:inherit;font-size:inherit;line-height:inherit}
 pre>code{display:block}
@@ -183,7 +184,7 @@ body.toc2.toc-right{padding-left:0;padding-right:20em}}
 #content #toc{border-style:solid;border-width:1px;border-color:#e0e0dc;margin-bottom:1.25em;padding:1.25em;background:#f8f8f7;-webkit-border-radius:4px;border-radius:4px}
 #content #toc>:first-child{margin-top:0}
 #content #toc>:last-child{margin-bottom:0}
-#footer{max-width:100%;background:rgba(0,0,0,.8);padding:1.25em}
+#footer{max-width:none;background:rgba(0,0,0,.8);padding:1.25em}
 #footer-text{color:rgba(255,255,255,.8);line-height:1.44}
 #content{margin-bottom:.625em}
 .sect1{padding-bottom:.625em}
@@ -206,7 +207,7 @@ table.tableblock #preamble>.sectionbody>[class="paragraph"]:first-of-type p{font
 .admonitionblock>table td.icon{text-align:center;width:80px}
 .admonitionblock>table td.icon img{max-width:none}
 .admonitionblock>table td.icon .title{font-weight:bold;font-family:"Open Sans","DejaVu Sans",sans-serif;text-transform:uppercase}
-.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6)}
+.admonitionblock>table td.content{padding-left:1.125em;padding-right:1.25em;border-left:1px solid #dddddf;color:rgba(0,0,0,.6);word-wrap:anywhere}
 .admonitionblock>table td.content>:last-child>:last-child{margin-bottom:0}
 .exampleblock>.content{border-style:solid;border-width:1px;border-color:#e6e6e6;margin-bottom:1.25em;padding:1.25em;background:#fff;-webkit-border-radius:4px;border-radius:4px}
 .exampleblock>.content>:first-child{margin-top:0}
@@ -216,7 +217,7 @@ table.tableblock #preamble>.sectionbody>[class="paragraph"]:first-of-type p{font
 .sidebarblock>:last-child{margin-bottom:0}
 .sidebarblock>.content>.title{color:#7a2518;margin-top:0;text-align:center}
 .exampleblock>.content>:last-child>:last-child,.exampleblock>.content .olist>ol>li:last-child>:last-child,.exampleblock>.content .ulist>ul>li:last-child>:last-child,.exampleblock>.content .qlist>ol>li:last-child>:last-child,.sidebarblock>.content>:last-child>:last-child,.sidebarblock>.content .olist>ol>li:last-child>:last-child,.sidebarblock>.content .ulist>ul>li:last-child>:last-child,.sidebarblock>.content .qlist>ol>li:last-child>:last-child{margin-bottom:0}
-.literalblock pre,.listingblock>.content>pre{-webkit-border-radius:4px;border-radius:4px;word-wrap:break-word;overflow-x:auto;padding:1em;font-size:.8125em}
+.literalblock pre,.listingblock>.content>pre{-webkit-border-radius:4px;border-radius:4px;overflow-x:auto;padding:1em;font-size:.8125em}
 @media screen and (min-width:768px){.literalblock pre,.listingblock>.content>pre{font-size:.90625em}}
 @media screen and (min-width:1280px){.literalblock pre,.listingblock>.content>pre{font-size:1em}}
 .literalblock pre,.listingblock>.content>pre:not(.highlight),.listingblock>.content>pre[class="highlight"],.listingblock>.content>pre[class^="highlight "]{background:#f7f7f8}
@@ -262,21 +263,20 @@ pre.pygments .lineno::before{content:"";margin-right:-.125em}
 .quoteblock.excerpt,.quoteblock .quoteblock{margin-left:0}
 .quoteblock.excerpt blockquote,.quoteblock.excerpt p,.quoteblock .quoteblock blockquote,.quoteblock .quoteblock p{color:inherit;font-size:1.0625rem}
 .quoteblock.excerpt .attribution,.quoteblock .quoteblock .attribution{color:inherit;text-align:left;margin-right:0}
-table.tableblock{max-width:100%;border-collapse:separate}
 p.tableblock:last-child{margin-bottom:0}
+td.tableblock>.content{margin-bottom:1.25em;word-wrap:anywhere}
 td.tableblock>.content>:last-child{margin-bottom:-1.25em}
-td.tableblock>.content>:last-child.sidebarblock{margin-bottom:0}
 table.tableblock,th.tableblock,td.tableblock{border:0 solid #dedede}
-table.grid-all>thead>tr>.tableblock,table.grid-all>tbody>tr>.tableblock{border-width:0 1px 1px 0}
-table.grid-all>tfoot>tr>.tableblock{border-width:1px 1px 0 0}
-table.grid-cols>*>tr>.tableblock{border-width:0 1px 0 0}
-table.grid-rows>thead>tr>.tableblock,table.grid-rows>tbody>tr>.tableblock{border-width:0 0 1px}
-table.grid-rows>tfoot>tr>.tableblock{border-width:1px 0 0}
-table.grid-all>*>tr>.tableblock:last-child,table.grid-cols>*>tr>.tableblock:last-child{border-right-width:0}
-table.grid-all>tbody>tr:last-child>.tableblock,table.grid-all>thead:last-child>tr>.tableblock,table.grid-rows>tbody>tr:last-child>.tableblock,table.grid-rows>thead:last-child>tr>.tableblock{border-bottom-width:0}
+table.grid-all>*>tr>*{border-width:1px}
+table.grid-cols>*>tr>*{border-width:0 1px}
+table.grid-rows>*>tr>*{border-width:1px 0}
 table.frame-all{border-width:1px}
+table.frame-ends{border-width:1px 0}
 table.frame-sides{border-width:0 1px}
-table.frame-topbot,table.frame-ends{border-width:1px 0}
+table.frame-none>colgroup+*>:first-child>*,table.frame-sides>colgroup+*>:first-child>*{border-top-width:0}
+table.frame-none>:last-child>:last-child>*,table.frame-sides>:last-child>:last-child>*{border-bottom-width:0}
+table.frame-none>*>tr>:first-child,table.frame-ends>*>tr>:first-child{border-left-width:0}
+table.frame-none>*>tr>:last-child,table.frame-ends>*>tr>:last-child{border-right-width:0}
 table.stripes-all tr,table.stripes-odd tr:nth-of-type(odd),table.stripes-even tr:nth-of-type(even),table.stripes-hover tr:hover{background:#f8f8f7}
 th.halign-left,td.halign-left{text-align:left}
 th.halign-right,td.halign-right{text-align:right}
@@ -285,7 +285,7 @@ th.valign-top,td.valign-top{vertical-align:top}
 th.valign-bottom,td.valign-bottom{vertical-align:bottom}
 th.valign-middle,td.valign-middle{vertical-align:middle}
 table thead th,table tfoot th{font-weight:bold}
-tbody tr th{display:table-cell;line-height:1.6;background:#f7f8f7}
+tbody tr th{background:#f7f8f7}
 tbody tr th,tbody tr th p,tfoot tr th,tfoot tr th p{color:rgba(0,0,0,.8);font-weight:bold}
 p.tableblock>code:only-child{background:none;padding:0}
 p.tableblock{font-size:1em}
@@ -314,6 +314,7 @@ ol.lowergreek{list-style-type:lower-greek}
 .hdlist>table>tbody>tr,.colist>table>tbody>tr{background:none}
 td.hdlist1,td.hdlist2{vertical-align:top;padding:0 .625em}
 td.hdlist1{font-weight:bold;padding-bottom:1.25em}
+td.hdlist2{word-wrap:anywhere}
 .literalblock+.colist,.listingblock+.colist{margin-top:-.5em}
 .colist td:not([class]):first-child{padding:.4em .75em 0;line-height:1;vertical-align:top}
 .colist td:not([class]):first-child img{max-width:none}
@@ -386,7 +387,7 @@ a span.icon>.fa{cursor:inherit}
 .admonitionblock td.icon .icon-warning::before{content:"\f071";color:#bf6900}
 .admonitionblock td.icon .icon-caution::before{content:"\f06d";color:#bf3400}
 .admonitionblock td.icon .icon-important::before{content:"\f06a";color:#bf0000}
-.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);-webkit-border-radius:100px;border-radius:100px;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
+.conum[data-value]{display:inline-block;color:#fff!important;background:rgba(0,0,0,.8);-webkit-border-radius:50%;border-radius:50%;text-align:center;font-size:.75em;width:1.67em;height:1.67em;line-height:1.67em;font-family:"Open Sans","DejaVu Sans",sans-serif;font-style:normal;font-weight:bold}
 .conum[data-value] *{color:#fff!important}
 .conum[data-value]+b{display:none}
 .conum[data-value]::after{content:attr(data-value)}
@@ -413,6 +414,7 @@ thead{display:table-header-group}
 svg{max-width:100%}
 p,blockquote,dt,td.content{font-size:1em;orphans:3;widows:3}
 h2,h3,#toctitle,.sidebarblock>.content>.title{page-break-after:avoid}
+#header,#content,#footnotes,#footer{max-width:none}
 #toc,.sidebarblock,.exampleblock>.content{background:none!important}
 #toc{border-bottom:1px solid #dddddf!important;padding-bottom:0!important}
 body.book #header{text-align:center}
@@ -437,6 +439,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 @media amzn-kf8{#header,#content,#footnotes,#footer{padding:0}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/styles/github.min.css">
 </head>
 <body class="article toc2 toc-left">
 <div id="header">
@@ -444,7 +447,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.1.0-beta1</span>
+<span id="revnumber">version 1.2.0-beta3</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -514,10 +517,13 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#command-line">4.2. Running <em>compactor</em>  from the command line</a>
 <ul class="sectlevel3">
 <li><a href="#_capturing_network_traffic">4.2.1. Capturing network traffic</a></li>
-<li><a href="#_capturing_from_pcap_files">4.2.2. Capturing from PCAP files</a></li>
-<li><a href="#_capture_permissions">4.2.3. Capture permissions</a></li>
-<li><a href="#_restarting_capture_with_modified_configuration">4.2.4. Restarting capture with modified configuration</a></li>
-<li><a href="#_configuration_file">4.2.5. Configuration file</a></li>
+<li><a href="#_capturing_dnstap_traffic">4.2.2. Capturing DNSTAP traffic</a></li>
+<li><a href="#_capturing_from_pcap_files">4.2.3. Capturing from PCAP files</a></li>
+<li><a href="#_capturing_from_dnstap_files">4.2.4. Capturing from DNSTAP files</a></li>
+<li><a href="#_network_capture_permissions">4.2.5. Network capture permissions</a></li>
+<li><a href="#_dnstap_capture_permissions">4.2.6. DNSTAP capture permissions</a></li>
+<li><a href="#_restarting_capture_with_modified_configuration">4.2.7. Restarting capture with modified configuration</a></li>
+<li><a href="#_configuration_file">4.2.8. Configuration file</a></li>
 </ul>
 </li>
 <li><a href="#_compactor_log_messages">4.3. <em>compactor</em>  log messages</a></li>
@@ -743,7 +749,14 @@ with their <em>compactor</em> key values in parenthesis.</p>
 <li>
 <p><em>compactor-end-time</em> (-1): if the block rolled over (i.e. a new incoming data caused
 collection to begin a new block), the timestamp of that new data is recorded as
-the end time of the (older) block.</p>
+the end time of the (older) block. If collection from an interface stops, the time
+collection stops is recorded as the end time of the block.</p>
+</li>
+<li>
+<p><em>compactor-start-time</em> (-2): if the block rolled over (i.e. a new incoming data caused
+collection to begin a new block), the timestamp of that new data is recorded as
+the start time of the (newer) block. If collection from an interface starts, the time
+collection starts is recorded as the start time of the block.</p>
 </li>
 </ul>
 </div>
@@ -952,7 +965,7 @@ to start <em>compactor</em> as a service.</p>
 </div>
 <div class="paragraph">
 <p>The first time the <em>compactor</em> package is installed, it installs a
-default configuration file <code>/usr/local/etc/dns-stats-compactor/compactor.conf</code>. This
+default configuration file <code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code>. This
 default configuration does not specify a capture interface, so the
 attempt at starting <em>compactor</em> as a service will fail.  Before
 using <em>compactor</em> as a service, you need to edit the default
@@ -1164,12 +1177,12 @@ promiscuous mode. If <em>arg</em> is omitted, it defaults to <code>true</code>.<
 <dt class="hdlist1"><strong>-c, --configfile</strong> [<em>arg</em>]</dt>
 <dd>
 <p>Read configuration from file <em>arg</em>. If not specified, the default configuration file
-<code>/usr/local/etc/dns-stats-compactor/compactor.conf</code> is read if present.</p>
+<code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code> is read if present.</p>
 </dd>
 <dt class="hdlist1"><strong>--excludesfile</strong> [<em>arg</em>]</dt>
 <dd>
 <p>Read excludes from file <em>arg</em>. If not specified, the default configuration file
-<code>/usr/local/etc/dns-stats-compactor/excluded_fields.conf</code> is read if present.</p>
+<code>/tmp/compactor.install/etc/dns-stats-compactor/excluded_fields.conf</code> is read if present.</p>
 </dd>
 <dt class="hdlist1"><strong>--debug-dns</strong></dt>
 <dd>
@@ -1194,7 +1207,7 @@ default this is named <code>compactor.conf</code>, and is located in a
 </div>
 <div class="paragraph">
 <p>If installed from a binary package on Linux, the configuration file
-will be at <code>/usr/local/etc/dns-stats-compactor/compactor.conf</code>.</p>
+will be at <code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code>.</p>
 </div>
 <div class="paragraph">
 <p>An alternate path for the configuration file can be specified to the
@@ -1229,7 +1242,7 @@ but is otherwise configured to collect traffic:</p>
 <p>The 'ignored' traffic is also recorded to a PCAP output file</p>
 </li>
 <li>
-<p>The output files are stored under <code>/usr/local/var/lib/dns-stats-compactor/dns-stats-compactor</code>
+<p>The output files are stored under <code>/tmp/compactor.install/var/lib/dns-stats-compactor/dns-stats-compactor</code>
 in subdirectories <code>cdns</code>, <code>pcap/raw</code> and <code>pcap/ignored</code>.</p>
 </li>
 </ul>
@@ -1287,20 +1300,8 @@ here is the default configuration file:</p>
 # Interface on which to capture traffic.
 # interface=
 
-# Optional hints about the server addresses. These do not affect collection,
-# but are stored in the C-DNS output and may be useful for downstream
-# analysis. If specified, and capture is from one or more interfaces,
-# the address must be present on a capture interface.
-# server-address-hint=
-
 # VLAN IDs to capture. If none specified, all are captured.
 # vlan-id=
-
-# RR type to ignore. Type name in UPPER CASE e.g. AAAA, RRSIG.
-# ignore-rr-type=
-
-# RR type to accept. Type name in UPPER CASE e.g. AAAA, RRSIG.
-# accept-rr-type=
 
 # DNS port - only traffic to or from this port is captured.
 # dns-port=53
@@ -1313,6 +1314,35 @@ here is the default configuration file:</p>
 
 # Enable promiscuous mode.
 # promiscuous-mode=false
+
+# DNSTAP capture options.
+
+# Unix socket to create for traffic capture.
+# dnstap-socket=
+
+# Attempt to set owner of Unix socket to this user.
+# dnstap-socket-owner=
+
+# Attempt to set group of Unix socket to this group.
+# dnstap-socket-group=
+
+# Attempt to set write permission of Unix socket to user only ('user'),
+# user+group ('group') or all users ('all').
+# dnstap-socket-write=
+
+# Other capture options.
+
+# Optional hints about the server addresses. These do not affect collection,
+# but are stored in the C-DNS output and may be useful for downstream
+# analysis. If specified, and capture is from one or more interfaces,
+# the address must be present on a capture interface.
+# server-address-hint=
+
+# RR type to ignore. Type name in UPPER CASE e.g. AAAA, RRSIG.
+# ignore-rr-type=
+
+# RR type to accept. Type name in UPPER CASE e.g. AAAA, RRSIG.
+# accept-rr-type=
 
 # Log basic collection stats to syslog every n seconds. 0 (default) == never.
 # log-network-stats-period=0
@@ -1355,7 +1385,7 @@ ignored-pcap=/usr/local/var/lib/dns-stats-compactor/pcap/ignored/%Y%m%d-%H%M%S_%
 # include=query-questions
 # include=response-answers
 #
-# If no include is specified then no optional sections are captured.
+# If no include is specified then no optional sections are captured. 
 include=all
 
 # maximum number of compression threads.
@@ -1452,7 +1482,43 @@ default value of 0 disables this logging.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_outputs">3.2.3.2. Outputs</h5>
+<h5 id="_capture_from_dnstap">3.2.3.2. Capture from DNSTAP</h5>
+<div class="paragraph">
+<p>If <strong>compactor</strong> has been built with DNSTAP enabled, the following options control capture
+from DNSTAP.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><strong>--dnstap</strong> [<em>arg</em>]</dt>
+<dd>
+<p>When reading input data from file, treat the data as DNSTAP data not PCAP data
+if <em>arg</em> is <code>true</code> or <code>1</code>. The default is <code>false</code>.</p>
+</dd>
+<dt class="hdlist1"><strong>--dnstap-socket</strong> <em>arg</em></dt>
+<dd>
+<p>Capture DNSTAP traffic from Unix socket <em>arg</em>.</p>
+</dd>
+<dt class="hdlist1"><strong>--dnstap-socket-owner</strong> <em>arg</em></dt>
+<dd>
+<p>If specified, <strong>compactor</strong> will try to set the owner of the DNSTAP socket to <em>arg</em>.</p>
+</dd>
+<dt class="hdlist1"><strong>--dnstap-socket-group</strong> <em>arg</em></dt>
+<dd>
+<p>If specified, <strong>compactor</strong> will try to set the group of the DNSTAP socket to <em>arg</em>.</p>
+</dd>
+<dt class="hdlist1"><strong>--dnstap-socket-write</strong> <em>arg</em></dt>
+<dd>
+<p>If specified, <strong>compactor</strong> will try to set write permissions on the DNSTAP socket.
+If <em>arg</em> is <strong>owner</strong>, the socket owner will have write permission.
+If <em>arg</em> is <strong>group</strong>, the socket owner and group will have write permission.
+If <em>arg</em> is <strong>all</strong>, all users will have write permission.
+No other values of <em>arg</em> are permitted.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect4">
+<h5 id="_outputs">3.2.3.3. Outputs</h5>
 <div class="dlist">
 <dl>
 <dt class="hdlist1"><strong>-o, --output</strong> <em>PATTERN</em></dt>
@@ -1618,7 +1684,7 @@ The default is 128, so the entire IPv6 address is stored.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_queryresponse_matching">3.2.3.3. Query/response matching</h5>
+<h5 id="_queryresponse_matching">3.2.3.4. Query/response matching</h5>
 <div class="dlist">
 <dl>
 <dt class="hdlist1"><strong>-q, --query-timeout</strong> <em>SECONDS</em></dt>
@@ -1638,7 +1704,7 @@ after <em>MICROSECONDS</em>. The default timeout is 10 microseconds.</p>
 </div>
 </div>
 <div class="sect4">
-<h5 id="_output_file_patterns">3.2.3.4. Output file patterns</h5>
+<h5 id="_output_file_patterns">3.2.3.5. Output file patterns</h5>
 <div class="paragraph">
 <p>Output files, C-DNS and PCAP, are named using output file
 patterns. These are made up from a directory path and an output
@@ -1755,7 +1821,8 @@ interface, <code>interface3</code> the third and so on.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>%{interface}</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The names of all configured interfaces separated by <code>-</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The names of all configured network interfaces separated by <code>-</code>, or <code>dnstap</code>
+  if capturing with DNSTAP.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>eth0-eth1</code></p></td>
 </tr>
 <tr>
@@ -1813,7 +1880,7 @@ pattern is given, no output is written.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code data-lang="ini" class="language-ini hljs">output=/tmp/cdns/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.cdns</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">output=/tmp/cdns/%Y%m%d-%H%M%S_%{rotate_period}_%{interface}.cdns</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -1823,7 +1890,7 @@ collecting from interfaces <code>eth0</code> and <code>eth1</code> this will wri
 </div>
 </div>
 <div class="sect4">
-<h5 id="options">3.2.3.5. C-DNS options</h5>
+<h5 id="options">3.2.3.6. C-DNS options</h5>
 <div class="dlist">
 <dl>
 <dt class="hdlist1"><strong>include</strong>=<em>SECTIONS</em></dt>
@@ -1909,7 +1976,7 @@ The functionality to control what data is captured has moved to the new <strong>
 </table>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code data-lang="ini" class="language-ini hljs">include=all</code></pre>
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">include=all</code></pre>
 </div>
 </div>
 </div>
@@ -1970,7 +2037,7 @@ by using the <em>compactor --excludesfile</em> option.</p>
 <div class="paragraph">
 <p>By default only a sample <strong>excluded_fields</strong> file is provided.
 If installed from a binary package on Linux, the file will be at
-<code>/usr/local/etc/dns-stats-compactor/excluded_fields.conf.sample</code>.</p>
+<code>/tmp/compactor.install/etc/dns-stats-compactor/excluded_fields.conf.sample</code>.</p>
 </div>
 <div class="paragraph">
 <p>This file (with the .sample extension removed) can be used to specify which
@@ -1983,7 +2050,7 @@ would be collected in the C-DNS capture, which gives the same behaviour as <stro
 </div>
 <div class="listingblock">
 <div class="content">
-<pre># A list of fields to be omitted from compactor outputs.
+<pre># A list of fields to be omitted from compactor outputs. 
 # Uncomment the field for it to be omitted.
 # The fields MUST go under the heading as shown
 
@@ -1996,6 +2063,7 @@ would be collected in the C-DNS capture, which gives the same behaviour as <stro
 # server-address
 # server-port
 # qr-transport-flags
+# qr-type
 
 [dns-header]
 # transaction-id
@@ -2148,7 +2216,7 @@ respectively.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlightjs highlight"><code data-lang="ini" class="language-ini hljs">[Service]
+<pre class="highlightjs highlight"><code class="language-ini hljs" data-lang="ini">[Service]
 CPUAffinity=0
 MemoryLimit=1G</code></pre>
 </div>
@@ -2202,8 +2270,20 @@ manual request for restarting capture. See
 <div class="sect2">
 <h3 id="command-line">4.2. Running <em>compactor</em>  from the command line</h3>
 <div class="paragraph">
-<p><em>compactor</em>  can be run from the command line to either perform
-ad-hoc captures from network interfaces or to convert already captured PCAP files.</p>
+<p><em>compactor</em>  can be run from the command line to either:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>perform ad-hoc captures from one or more network interfaces, or</p>
+</li>
+<li>
+<p>perform ad-hoc captures from DNSTAP, or</p>
+</li>
+<li>
+<p>convert already captured PCAP files.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
 <p>Full details of available command options are in <em>compactor</em>  manual page,
@@ -2235,7 +2315,8 @@ Configuration:
 </div>
 </div>
 <div class="paragraph">
-<p>Specifying capture files <em>and</em> a capture interface on the command line is an error.</p>
+<p>Specifying a combination of capture files, network interfaces or DNSTAP capture
+on the command line is an error.</p>
 </div>
 <div class="admonitionblock tip">
 <table>
@@ -2296,9 +2377,53 @@ more details, see <a href="#_c_dns_output_compression">C-DNS output compression<
 </div>
 </div>
 <div class="sect3">
-<h4 id="_capturing_from_pcap_files">4.2.2. Capturing from PCAP files</h4>
+<h4 id="_capturing_dnstap_traffic">4.2.2. Capturing DNSTAP traffic</h4>
 <div class="paragraph">
-<p>Any non-option parameters on the command line are assumed to be PCAP files
+<p>If a DNSTAP Unix socket is specified, and <em>compactor</em> has permission to create
+the socket, and a local nameserver is configured to write DNSTAP to that socket,
+<em>compactor</em> will start recording network traffic via DNSTAP.</p>
+</div>
+<div class="paragraph">
+<p>For example, to capture traffic on <code>/run/unbound-dnstap.sock</code> to output
+<code>capture.cdns</code>, capturing all DNS sections and automatically <code>xz</code> compressing
+the output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -x -o capture.cdns -n all --dnstap-socket /run/unbound-dnstap.sock</pre>
+</div>
+</div>
+<div class="paragraph">
+<p><em>compactor</em>  will capture traffic until interrupted by a signal, for example
+the user typing Control-C. If the -r option is used then <em>compactor</em> will report
+summary information on exit (configuration and basic statistics).</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If C-DNS compression is enabled, interrupting <em>compactor</em> causes the
+current output C-DNS to be lost. For this reason you are recommended
+to have C-DNS output file rotation enabled when using compression. For
+more details, see <a href="#_c_dns_output_compression">C-DNS output compression</a>.</p>
+</div>
+<div class="paragraph">
+<p>This behaviour is under review.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_capturing_from_pcap_files">4.2.3. Capturing from PCAP files</h4>
+<div class="paragraph">
+<p>Unless DNSTAP input files are specified, any non-option parameters on the command
+line are assumed to be PCAP files
 to be used for input to <em>compactor</em> . In this case, any capture interface specified
 in the configuration file is ignored and the PCAP files used as input.</p>
 </div>
@@ -2343,9 +2468,57 @@ Error: the argument ('capture.pcap') for option '--output' is invalid. Valid cho
 </div>
 </div>
 <div class="sect3">
-<h4 id="_capture_permissions">4.2.3. Capture permissions</h4>
+<h4 id="_capturing_from_dnstap_files">4.2.4. Capturing from DNSTAP files</h4>
 <div class="paragraph">
-<p>If performing an ad-hoc capture, <em>compactor</em>  must have the necessary
+<p>If DNSTAP input is specified by using the <code>-T</code>/<code>--dnstap</code> option,
+any non-option parameters on the command line are assumed to be DNSTAP files
+to be used for input to <em>compactor</em> . In this case, any capture interface specified
+in the configuration file is ignored and the DNSTAP files used as input.</p>
+</div>
+<div class="paragraph">
+<p>So, to convert input DNSTAP file <code>capture.dnstap</code> to output <code>capture.cdns</code>, capturing
+all DNS sections and automatically <code>xz</code> compressing the output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -T -x -o capture.cdns -n all capture.dnstap</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>or, using the longer option forms,</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor --dnstap --xz-output --output capture.cdns --include all capture.dnstap</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>As with other command line options, <code>--dnstap</code>
+can optionally be followed by an explicit value; if none
+is present then <code>true</code> is assumed. This does mean that if it
+is the last option before the DNSTAP file arguments, the
+compactor can&#8217;t tell that the DNSTAP file argument is not a (probably
+incorrect) value for the option.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -o capture.cdns -x -T capture.dnstap
+Error: the argument ('capture.dnstap') for option '--output' is invalid. Valid choices are 'on|off', 'yes|no', '1|0' and 'true|false'</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In this case, the <code>--dnstap</code> argument must be given explicitly.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>$ compactor -o capture.cdns -x -T true capture.dnstap</pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_network_capture_permissions">4.2.5. Network capture permissions</h4>
+<div class="paragraph">
+<p>If performing an ad-hoc network capture, <em>compactor</em>  must have the necessary
 permissions to allow it to capture traffic from the specified network
 ports. These permissions are operating system dependent, and a full
 discussion is beyond the scope of this guide. The documentation for
@@ -2356,9 +2529,37 @@ necessary permission, just run <em>compactor</em>  as <code>root</code>.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_restarting_capture_with_modified_configuration">4.2.4. Restarting capture with modified configuration</h4>
+<h4 id="_dnstap_capture_permissions">4.2.6. DNSTAP capture permissions</h4>
 <div class="paragraph">
-<p>If <em>compactor</em>  is performing a capture from the network, it is possible to
+<p>When capturing DNSTAP over a socket, <em>compactor</em> is responsible for
+the creation of that socket. It will also be necessary to ensure that the
+local nameserver has permissions allowing it to write to the socket.</p>
+</div>
+<div class="paragraph">
+<p>As a convenience, <em>compactor</em> provides options to set the socket
+owner, group and write permissions.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>--dnstap-socket-owner</code>. Set the socket owner to the named user.</p>
+</li>
+<li>
+<p><code>--dnstap-socket-group</code>. Set the socket group to the named group.</p>
+</li>
+<li>
+<p><code>--dnstap-socket-write</code>. Give write permission to owner, owner+group or all.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Obviously, <em>compactor</em> must itself have permission to make the changes.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_restarting_capture_with_modified_configuration">4.2.7. Restarting capture with modified configuration</h4>
+<div class="paragraph">
+<p>If <em>compactor</em>  is performing a capture from the network or from DNSTAP, it is possible to
 modify settings in the configuration file and have <em>compactor</em>  re-read the
 configuration file. To do so, send the <code>HUP</code> signal to the <em>compactor</em>  process.
 This will stop the current capture, re-read the configuration file, and restart
@@ -2381,13 +2582,13 @@ for those options.
 <div class="paragraph">
 <p>The process of stopping the current capture, re-reading configuration
 and restarting capture will mean that <em>compactor</em>  will miss some
-network traffic. The amount of time taken to stop, write queued data
+traffic. The amount of time taken to stop, write queued data
 and then restart is heavily dependent on the load on the network at
 the time.</p>
 </div>
 <div class="paragraph">
 <p>If you send a <code>HUP</code> signal to <em>compactor</em>  while it is doing a capture
-from a PCAP file rather than a network capture, the conversion is stopped
+from a file rather than a network capture, the conversion is stopped
 immediately and <em>compactor</em>  exits.</p>
 </div>
 <div class="admonitionblock warning">
@@ -2409,7 +2610,7 @@ interrupting <em>compactor</em>, so the current C-DNS output is lost. See
 </div>
 </div>
 <div class="sect3">
-<h4 id="_configuration_file">4.2.5. Configuration file</h4>
+<h4 id="_configuration_file">4.2.8. Configuration file</h4>
 <div class="paragraph">
 <p>Remember that when <em>compactor</em>  is installed, either using a binary package
 or using the source distribution, a configuration file is installed with sample
@@ -2660,7 +2861,7 @@ Usage: inspector [options] [cdns-file [...]]
 Options:
   -h [ --help ]                         show this help message.
   -v [ --version ]                      show version information.
-  --defaultsfile arg (=/usr/local/etc/dns-stats-compactor/dns-stats-compactor/default_values.conf)
+  --defaultsfile arg (=/tmp/compactor.install/etc/dns-stats-compactor/dns-stats-compactor/default_values.conf)
                                         default values file.
   -o [ --output ] arg                   output file name.
   -F [ --output-format ] arg            output format. 'pcap' (default) or
@@ -2670,7 +2871,7 @@ Options:
   -V [ --value ] arg                    &lt;key&gt;=&lt;value&gt; to substitute in the
                                         template. This argument can be
                                         repeated.
-  -g [ --geoip-db-dir ] arg (=/usr/local/var/lib/dns-stats-compactor/GeoIP)
+  -g [ --geoip-db-dir ] arg (=/tmp/compactor.install/var/lib/dns-stats-compactor/GeoIP)
                                         path of directory with the GeoIP
                                         databases.
   -z [ --gzip-output ]                  compress output data using gzip. Adds
@@ -2815,7 +3016,7 @@ line by using the <em>inspector</em> --defaultsfile option.</p>
 </div>
 <div class="paragraph">
 <p>If installed from a binary package on Linux, a default values file will be at
-<code>/usr/local/etc/dns-stats-compactor/default_values.conf</code>.</p>
+<code>/tmp/compactor.install/etc/dns-stats-compactor/default_values.conf</code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -2836,6 +3037,7 @@ client-port=9999                # uint16
 client-hoplimit=64              # uint8
 server-address=127.0.0.2        # IPAddress
 server-port=53                  # uint16
+server-hoplimit=64              # uint8
 qr-transport-flags=ipv4 udp     # (ipv4|ipv6) (udp|tcp) (trailing-data)
 
 [dns-header]
@@ -3262,33 +3464,32 @@ file. The reported <code>Data range</code> is the time between <code>Earliest da
 <div class="listingblock">
 <div class="content">
 <pre>TIMES:
-  Earliest data        : 2016-10-06 13h55m00s9660us UTC
-  Latest data          : 2016-10-06 13h55m28s743168us UTC
-  Collection ended     : 2016-10-06 13h55m28s744975us UTC
-  Data range           : 28s733508us
-  File duration        : 28s735315us</pre>
+  Collection started   : 2020-11-02 17h07m49s632204us UTC
+  Earliest data        : 2020-11-02 17h07m49s632204us UTC
+  Latest data          : 2020-11-02 17h07m59s637124us UTC
+  Collection ended     : 2020-11-02 17h08m23s709295us UTC
+  Data range           : 10s4920us
+  File duration        : 34s77091us</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>If, during recording, <em>compactor</em> rolls over a file during collection, the rollover time
-is recorded in the old file, and reported as the <code>Collection ended</code> time. The time between
-the <code>Earliest data</code> and the <code>Collection ended</code> time is reported as the <code>File duration</code>.</p>
+<p>When recording traffic from a network interface, <em>compactor</em> records
+the time recording started as the <code>Collection started</code> time. When
+rolling over to a new file during recording, the timestamp of the data
+that causes the rollover is recorded as the <code>Collection started</code> time
+in the new file. Similarly, when recording is stopped, the time is
+recorded as the <code>Collection ended</code> time. When rolling over to a new
+file during recording, the timestamp of the data that causes the rollover is recorded
+as the <code>Collection ended</code> time in the old file.</p>
 </div>
 <div class="paragraph">
-<p>Note that in this version of <em>compactor</em> if either:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>collection is stopped (e.g., via an interrupt during command line collection), or</p>
-</li>
-<li>
-<p>C-DNS is produced directly from a PCAP file</p>
-</li>
-</ul>
+<p>If <code>Collection started</code> and <code>Collection ended</code> times are available,
+the time between them is reported as the <code>File duration</code>.</p>
 </div>
 <div class="paragraph">
-<p>no <code>Collection ended</code> time is recorded or reported, and no <code>File duration</code> is reported.</p>
+<p>If C-DNS is produced directly from a PCAP file, <em>compactor</em> cannot know what time
+the recording started or ended, so no <code>Collection started</code> or <code>Collection ended</code>
+times are recorded or reported and therefore no <code>File duration</code> is reported.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -3297,7 +3498,8 @@ the <code>Earliest data</code> and the <code>Collection ended</code> time is rep
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-Recording the <code>Collection ended</code> time is a <em>compactor</em> extension to the C-DNS RFC format.
+Recording the <code>Collection started</code> and <code>Collection ended</code> times is
+a <em>compactor</em> extension to the C-DNS RFC format.
 </td>
 </tr>
 </table>
@@ -3522,12 +3724,16 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.1.0-beta1<br>
-Last updated 2020-10-28 09:51:46 UTC
+Version 1.2.0-beta3<br>
+Last updated 2021-03-30 11:53:44 +0100
 </div>
 </div>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/styles/github.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/highlight.min.js"></script>
-<script>hljs.initHighlighting()</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
+<script>
+if (!hljs.initHighlighting.called) {
+  hljs.initHighlighting.called = true
+  ;[].slice.call(document.querySelectorAll('pre.highlight > code')).forEach(function (el) { hljs.highlightBlock(el) })
+}
+</script>
 </body>
 </html>
