@@ -1,13 +1,16 @@
-### 2021-03-30: v1.2.0-beta3 is released
+### 2021-04-12: v1.2.0-beta4 is released
 
-* _Download_: [dns-stats-compactor-1.2.0-beta3.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-beta3.tar.gz)
-* _SHA256_: ```951bb1ae04c588a1004bad5fb9b7c00171159ee354f93427379352ae2cd522c1```
+* _Download_: [dns-stats-compactor-1.2.0-beta4.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-beta4.tar.gz)
+* _SHA256_: ```e590f1335dc9a9d58bccd96fa838c1303d846b6a7b95a00a26d92ab53e399b7f```
 
 * _Changelog_:
 
    * Add custom field of collection start time to block and to info file.
      File duration in info file is now end-start time.
    * Add capture from DNSTAP, either over Unix socket or from file.
+   * Revise signal handling for better reliability.
+   * If configured service address does not exist on any interface
+     log a warning not an error.
 
 ### 2020-12-09: v1.1.0 is released
 

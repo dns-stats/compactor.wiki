@@ -447,7 +447,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.0-beta3</span>
+<span id="revnumber">version 1.2.0-beta3-3-g4e38b71</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -965,7 +965,7 @@ to start <em>compactor</em> as a service.</p>
 </div>
 <div class="paragraph">
 <p>The first time the <em>compactor</em> package is installed, it installs a
-default configuration file <code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code>. This
+default configuration file <code>/usr/local/etc/dns-stats-compactor/compactor.conf</code>. This
 default configuration does not specify a capture interface, so the
 attempt at starting <em>compactor</em> as a service will fail.  Before
 using <em>compactor</em> as a service, you need to edit the default
@@ -1177,12 +1177,12 @@ promiscuous mode. If <em>arg</em> is omitted, it defaults to <code>true</code>.<
 <dt class="hdlist1"><strong>-c, --configfile</strong> [<em>arg</em>]</dt>
 <dd>
 <p>Read configuration from file <em>arg</em>. If not specified, the default configuration file
-<code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code> is read if present.</p>
+<code>/usr/local/etc/dns-stats-compactor/compactor.conf</code> is read if present.</p>
 </dd>
 <dt class="hdlist1"><strong>--excludesfile</strong> [<em>arg</em>]</dt>
 <dd>
 <p>Read excludes from file <em>arg</em>. If not specified, the default configuration file
-<code>/tmp/compactor.install/etc/dns-stats-compactor/excluded_fields.conf</code> is read if present.</p>
+<code>/usr/local/etc/dns-stats-compactor/excluded_fields.conf</code> is read if present.</p>
 </dd>
 <dt class="hdlist1"><strong>--debug-dns</strong></dt>
 <dd>
@@ -1207,7 +1207,7 @@ default this is named <code>compactor.conf</code>, and is located in a
 </div>
 <div class="paragraph">
 <p>If installed from a binary package on Linux, the configuration file
-will be at <code>/tmp/compactor.install/etc/dns-stats-compactor/compactor.conf</code>.</p>
+will be at <code>/usr/local/etc/dns-stats-compactor/compactor.conf</code>.</p>
 </div>
 <div class="paragraph">
 <p>An alternate path for the configuration file can be specified to the
@@ -1242,7 +1242,7 @@ but is otherwise configured to collect traffic:</p>
 <p>The 'ignored' traffic is also recorded to a PCAP output file</p>
 </li>
 <li>
-<p>The output files are stored under <code>/tmp/compactor.install/var/lib/dns-stats-compactor/dns-stats-compactor</code>
+<p>The output files are stored under <code>/usr/local/var/lib/dns-stats-compactor/dns-stats-compactor</code>
 in subdirectories <code>cdns</code>, <code>pcap/raw</code> and <code>pcap/ignored</code>.</p>
 </li>
 </ul>
@@ -1559,14 +1559,16 @@ output files that can be compressed simultaneously. <em>arg</em> must be
 </dd>
 <dt class="hdlist1"><strong>-w, --raw-pcap</strong> <em>PATTERN</em></dt>
 <dd>
-<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured to
-file in PCAP format. If no pattern is given, no raw packet output is written.</p>
+<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured
+via network capture to file in PCAP format. If no pattern is given, no raw packet
+output is written. This option is currently ignored when capturing via DNSTAP.</p>
 </dd>
 <dt class="hdlist1"><strong>-m, --ignored-pcap</strong> <em>PATTERN</em></dt>
 <dd>
-<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured that
-were not to the configured DNS ports, or were not validly formed DNS packets.
-If no pattern is given, no ignored packet output is written.</p>
+<p>Use <em>PATTERN</em> as the template for a file path for output of all packets captured
+vai network capture that were not to the configured DNS ports, or were not validly
+formed DNS packets. If no pattern is given, no ignored packet output is written.
+This option is currently ignored when capturing via DNSTAP.</p>
 </dd>
 <dt class="hdlist1"><strong>-Z, --gzip-pcap</strong> [<em>arg</em>]</dt>
 <dd>
@@ -2037,7 +2039,7 @@ by using the <em>compactor --excludesfile</em> option.</p>
 <div class="paragraph">
 <p>By default only a sample <strong>excluded_fields</strong> file is provided.
 If installed from a binary package on Linux, the file will be at
-<code>/tmp/compactor.install/etc/dns-stats-compactor/excluded_fields.conf.sample</code>.</p>
+<code>/usr/local/etc/dns-stats-compactor/excluded_fields.conf.sample</code>.</p>
 </div>
 <div class="paragraph">
 <p>This file (with the .sample extension removed) can be used to specify which
@@ -2410,6 +2412,24 @@ summary information on exit (configuration and basic statistics).</p>
 current output C-DNS to be lost. For this reason you are recommended
 to have C-DNS output file rotation enabled when using compression. For
 more details, see <a href="#_c_dns_output_compression">C-DNS output compression</a>.</p>
+</div>
+<div class="paragraph">
+<p>This behaviour is under review.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>When capturing traffic over DNSTAP, output of raw or ignored packets to PCAP
+is not currently supported. Any related <em>compactor</em> options specified will be ignored.</p>
 </div>
 <div class="paragraph">
 <p>This behaviour is under review.</p>
@@ -2861,7 +2881,7 @@ Usage: inspector [options] [cdns-file [...]]
 Options:
   -h [ --help ]                         show this help message.
   -v [ --version ]                      show version information.
-  --defaultsfile arg (=/tmp/compactor.install/etc/dns-stats-compactor/dns-stats-compactor/default_values.conf)
+  --defaultsfile arg (=/usr/local/etc/dns-stats-compactor/dns-stats-compactor/default_values.conf)
                                         default values file.
   -o [ --output ] arg                   output file name.
   -F [ --output-format ] arg            output format. 'pcap' (default) or
@@ -2871,7 +2891,7 @@ Options:
   -V [ --value ] arg                    &lt;key&gt;=&lt;value&gt; to substitute in the
                                         template. This argument can be
                                         repeated.
-  -g [ --geoip-db-dir ] arg (=/tmp/compactor.install/var/lib/dns-stats-compactor/GeoIP)
+  -g [ --geoip-db-dir ] arg (=/usr/local/var/lib/dns-stats-compactor/GeoIP)
                                         path of directory with the GeoIP
                                         databases.
   -z [ --gzip-output ]                  compress output data using gzip. Adds
@@ -3016,7 +3036,7 @@ line by using the <em>inspector</em> --defaultsfile option.</p>
 </div>
 <div class="paragraph">
 <p>If installed from a binary package on Linux, a default values file will be at
-<code>/tmp/compactor.install/etc/dns-stats-compactor/default_values.conf</code>.</p>
+<code>/usr/local/etc/dns-stats-compactor/default_values.conf</code>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3724,8 +3744,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.0-beta3<br>
-Last updated 2021-03-30 11:53:44 +0100
+Version 1.2.0-beta3-3-g4e38b71<br>
+Last updated 2021-04-07 10:44:26 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

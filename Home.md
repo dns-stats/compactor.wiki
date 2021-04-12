@@ -25,9 +25,9 @@ See [[About]] for more details.
 
 #### Experimental
 
-**Update 2021-03-30**
+**Update 2021-04-12**
 
-1.2.0-beta3: This release adds DNSTAP capture from either file or a Unix socket. It also adds an implementation-specific C-DNS field to each block header recording the collection start time. This time is reported in .info files and used in the file duration calculation.
+1.2.0-beta4: This release adds DNSTAP capture from either file or a Unix socket. It also adds an implementation-specific C-DNS field to each block header recording the collection start time. This time is reported in .info files and used in the file duration calculation.
 
 #### Production
 
@@ -41,7 +41,7 @@ For the production release see the [PDF User Guide](https://github.com/dns-stats
 
 Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-beta3.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-beta3.html).
+For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-beta4.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-beta4.html).
 
 ### Distribution Packages
 
