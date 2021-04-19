@@ -1,3 +1,15 @@
+### 2021-04-19: v1.2.0-rc1 is released
+
+* _Download_: [dns-stats-compactor-1.2.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-rc1.tar.gz)
+* _SHA256_: ```171bf309076225cff7d45d4fdcda0acfb963dd981dc1bd06632bbca887d5620c```
+
+* _Changelog_:
+
+   * Get revised signal handling building on Mac as well as Linux and FreeBSD.
+   * Correct stats reporting processed message count to RFC8618. Retain
+     total packet count as compactor-specific item.
+   * Minor test and documentation updates.
+
 ### 2021-04-12: v1.2.0-beta4 is released
 
 * _Download_: [dns-stats-compactor-1.2.0-beta4.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-beta4.tar.gz)

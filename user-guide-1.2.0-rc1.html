@@ -447,7 +447,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.0-beta3-3-g4e38b71</span>
+<span id="revnumber">version 1.2.0-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -3531,10 +3531,12 @@ a <em>compactor</em> extension to the C-DNS RFC format.
 <div class="content">
 <pre>STATISTICS:
   Total Packets processed                  : 17493
+  Processed DNS messages           (C-DNS) : 16529
   Matched DNS query/response pairs (C-DNS) : 8263
   Unmatched DNS queries            (C-DNS) : 2
   Unmatched DNS responses          (C-DNS) : 1
-  Malformed DNS packets                    : 2
+  Discarded OPCODE DNS messages    (C-DNS) : 0
+  Malformed DNS messages           (C-DNS) : 2
   Non-DNS packets                          : 161
   Out-of-order DNS query/responses         : 0
   Dropped C-DNS items (overload)           : 0
@@ -3744,8 +3746,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.0-beta3-3-g4e38b71<br>
-Last updated 2021-04-07 10:44:26 +0100
+Version 1.2.0-rc1<br>
+Last updated 2021-04-19 13:11:24 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
