@@ -25,7 +25,7 @@ See [[About]] for more details.
 
 #### Production
 
-**Update 2020-05-07**
+**Update 2021-05-07**
 
 1.2.0: This release adds the  capability to capture from DNSTAP, either over a Unix socket or from a file.
 
