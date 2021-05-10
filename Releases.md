@@ -1,3 +1,22 @@
+### 2021-05-07: v1.2.0 is released
+
+* _Download_: [dns-stats-compactor-1.2.0.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0.tar.gz)
+* _SHA256_: ```a5049275740068ba69130ecda07dd416ef28f323cf2523bbe5f9b7e167329cf1```
+
+* _Changelog_:
+
+    * Add capture from DNSTAP, either over Unix socket or from file.
+    * Add custom field of collection start time to block and to info file.
+      File duration in info file is now end-start time.
+    * Correct stats reporting processed message count to RFC8618. Retain
+      total packet count as compactor-specific item.
+    * Add KNOWN ISSUE about the observed performance on VMs being much lower than
+      expected, which is under investigation.
+    * Get revised signal handling building on Mac as well as Linux and FreeBSD.
+    * If configured service address does not exist on any interface
+      log a warning not an error.
+    * Minor test and documentation updates.
+
 ### 2021-04-19: v1.2.0-rc1 is released
 
 * _Download_: [dns-stats-compactor-1.2.0-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0-rc1.tar.gz)
