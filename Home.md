@@ -23,17 +23,11 @@ See [[About]] for more details.
 
 ### Latest release
 
-#### Experimental
-
-**Update 2021-04-19**
-
-1.2.0-rc1: This release adds DNSTAP capture from either file or a Unix socket. It also adds an implementation-specific C-DNS field to each block header recording the collection start time. This time is reported in .info files and used in the file duration calculation. Also corrected processed message count (RFC8618 quantity); this was previously the raw packet count, which is still reported but recorded as a compactor C-DNS extension.
-
 #### Production
 
-**Update 2020-12-09**
+**Update 2020-05-07**
 
-1.1.0: This release adds an implementation-specific C-DNS field to each block header recording the time the block rolls over. A new section in .info files reports the time range covered by a C-DNS file.
+1.2.0: This release adds the  capability to capture from DNSTAP, either over a Unix socket or from a file.
 
 ### Documentation and Installation
 
@@ -45,7 +39,7 @@ For the experimental release see the [PDF User Guide](https://github.com/dns-sta
 
 ### Distribution Packages
 
-Debian packages for the production 1.1.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+Debian packages for the production 1.2.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
 
 Debian packages for experimental releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
 
