@@ -1,3 +1,19 @@
+### 2021-08-25: v1.2.1-beta1 is released
+
+* _Download_: [dns-stats-compactor-1.2.1-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1-beta1.tar.gz)
+* _SHA256_: ```6e33cd836e4ff316bc2647c890212cdacfa7d35e37c772517ab0e8fa05d502ad```
+
+* _Changelog_:
+
+  * Change behaviour of internal sniffer channel when overloaded to better
+    report and manage dropping/sampling of packets
+  * This fixes a bug where the 'Total Packets processed' statistic did not
+    include any packets dropped during overload
+  * Improve `log-interval` statistics and packet drop logging
+  * EXPERIMENTAL: New sampling mode option (disabled by default)
+     * sampling can be enabled at a specified rate for a specified time
+       when packet drops exceed a specified threshold (see config options)
+
 ### 2021-05-07: v1.2.0 is released
 
 * _Download_: [dns-stats-compactor-1.2.0.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.0.tar.gz)
