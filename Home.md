@@ -31,11 +31,11 @@ See [[About]] for more details.
 
 ### Documentation and Installation
 
-For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.pdf) which includes detailed installation instructions.
+For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0.pdf) which includes detailed installation instructions.
 
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
+Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-rc1.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0-rc1.html).
+For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-beta1.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-beta1.html).
 
 ### Distribution Packages
 
