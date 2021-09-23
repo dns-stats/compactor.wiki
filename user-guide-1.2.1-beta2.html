@@ -444,7 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.1-beta1</span>
+<span id="revnumber">version 1.2.1-beta2</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -720,7 +720,7 @@ with the following changes:</p>
 <div class="ulist">
 <ul>
 <li>
-<p>A private version ID of 2 is present.</p>
+<p>A private version ID of 3 is present.</p>
 </li>
 <li>
 <p>Some <em>compactor</em> implementation-specific entries are added
@@ -784,6 +784,27 @@ by <em>compactor</em> because they could not be processed quickly enough.</p>
 </li>
 <li>
 <p><em>compactor-packets</em> (-6): total packets received by compactor</p>
+</li>
+<li>
+<p><em>compactor-missing-received</em> (-7): count of packets sniffed from the network not processed
+by <em>compactor</em> because they could not be processed quickly enough.</p>
+</li>
+<li>
+<p><em>compactor-discarded-packets</em> (-8): count of packets actively discarded by compactor due
+to some processing threshold, e.g. sampling.</p>
+</li>
+<li>
+<p><em>compactor-missing_matcher</em> (-9): count of packets unmatched packets not written
+by <em>compactor</em> because they could not be processed for matching quickly enough.</p>
+</li>
+<li>
+<p><em>pcap-packets</em> (-10): informational only report from pcap library - count of packets received</p>
+</li>
+<li>
+<p><em>pcap-missing-if</em> (-11): informational only report from pcap library - count of packets dropped at the interface</p>
+</li>
+<li>
+<p><em>pcap-missing-os</em> (-12): informational only report from pcap library - count of packets dropped in the kernel</p>
 </li>
 </ul>
 </div>
@@ -1169,11 +1190,17 @@ resources available to <em>compactor</em> .</p>
 <dd>
 <p>Print the version number of <strong>compactor</strong> to the standard output stream and then exit.</p>
 </dd>
-<dt class="hdlist1"><strong>-r. --report-info</strong> [<em>arg</em>]</dt>
+<dt class="hdlist1"><strong>-r, --report-info</strong> [<em>arg</em>]</dt>
 <dd>
 <p>Report info (config and statistics summary) on exit. <em>arg</em> may be
 <code>true</code> or <code>1</code> to enable promiscuous mode, <code>false</code> or <code>0</code> to disable
 promiscuous mode. If <em>arg</em> is omitted, it defaults to <code>true</code>.</p>
+</dd>
+<dt class="hdlist1"><strong>-D, --relaxed-mode</strong> [<em>arg</em>]</dt>
+<dd>
+<p>Warn (instead of error) if unrecognized command line or config file options are found.
+<em>arg</em> may be <code>true</code> or <code>1</code> to enable promiscuous mode, <code>false</code> or <code>0</code> to disable
+ promiscuous mode. If <em>arg</em> is omitted, it defaults to <code>true</code>.</p>
 </dd>
 <dt class="hdlist1"><strong>-l, --list-interfaces</strong></dt>
 <dd>
@@ -2331,15 +2358,17 @@ Usage: compactor  [options] [capture-file ...]
 Options:
 
 Command options:
-  -h [ --help ]                   show this help message.
-  -v [ --version ]                show version information.
-  -c [ --configfile ] arg         configuration file.
-  --excludesfile arg              exclude hints file.
-  -r [ --report-info ] [=arg(=1)] report info (config and stats summary) on
-                                  exit.
-  --debug-dns [=arg(=1)]          print DNS packet details.
-  --debug-qr [=arg(=1)]           print Query/Response match details.
-  -l [ --list-interfaces ]        list all network interfaces.
+  -h [ --help ]                    show this help message.
+  -v [ --version ]                 show version information.
+  -c [ --configfile ] arg          configuration file.
+  --excludesfile arg               exclude hints file.
+  -r [ --report-info ] [=arg(=1)]  report info (config and stats summary) on
+                                   exit.
+  -D [ --relaxed-mode ] [=arg(=1)] parse command line allowing
+                                   unrecognized options but warning.
+  --debug-dns [=arg(=1)]           print DNS packet details.
+  --debug-qr [=arg(=1)]            print Query/Response match details.
+  -l [ --list-interfaces ]         list all network interfaces.
 
 Configuration:
   -t [ --rotation-period ] arg (=300)   rotation period for all outputs, in
@@ -2706,14 +2735,14 @@ messages.</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dropping on these channels: Sniffer C-DNS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropping on these channels: Sniffer Matcher C-DNS</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Packets are arriving faster than <em>compactor</em>  can
 process them, so packets are being dropped internally on the specified
 channels. More information is available via the <strong>--log-network-stats-period</strong> logging output.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ignored PCAP channel overflow. Dropping packet(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropping on these channels: Ignored-PCAP</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">More ignored packets - that is, packets that do not appear to be DNS
 related or which are malformed - are arriving than can be processed
 and recorded to the ignored PCAP output. At least one has been
@@ -2721,7 +2750,7 @@ dropped.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ERROR</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Raw PCAP channel overflow. Dropping packet(s).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropping on these channels: Raw-PCAP</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">More input packets are arriving than can be processed and recorded
 to the raw PCAP output. At least one has been dropped.</p></td>
 </tr>
@@ -2768,20 +2797,35 @@ time limit.</p></td>
 </tbody>
 </table>
 <div class="paragraph">
+<p>Other error messages are reporting an internal error.</p>
+</div>
+<div class="paragraph">
 <p>Example statistics produced by enabling the <strong>log-network-stats-period</strong> option:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>*Stats interval: average rate         480027 pps  over  1s
- LIBPCAP : recv/OS drop/IF drop       481002/         0/         0
- Sniffer : recv/dropped/queue         480701/         0/       917
- Sampling: recv/discard               480027/         0
- C-DNS   : recv/dropped/queue         480027/         0/         0
+<pre>*Stats interval: average rate           1896 pps  over  1s
+ LIBPCAP : recv/OS drop/IF drop         1896/         0/         0
+ Sniffer : recv/dropped/queue           1896/         0/         1
+ Matcher : recv/dropped/queue           1896/         0/         0
+ CDNS    : recv/dropped/queue           1896/         0/         0
+ CDNS out: writ/% traffic               1896/       100/
  PCAP out: raw drop/ignored drop           0/         0/</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Other error messages are reporting an internal error.</p>
+<p>These statistics provide detail about the internal components of compactor that
+may need to drop packets under heavy load. If sampling is enabled, an additional
+line outputs data on sampling:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre> Sampling: recv/discard/state            1896/         0/       OFF</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that the LIBPCAP statistics provided here are information only and may not be
+reliable, particularly at high load.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2961,6 +3005,8 @@ Options:
   -q [ --query-only ]                   write only query messages to output.
   -r [ --report-info ]                  report info (config and stats summary)
                                         on exit.
+  -D [ --relaxed-mode ]                 parse command line allowing
+                                        unrecognized options but warning.
   -N [ --no-output ]                    do not output PCAP or template files,
                                         only ancillary files, e.g. info files,
                                         for each input.
@@ -3588,7 +3634,11 @@ a <em>compactor</em> extension to the C-DNS RFC format.
 <div class="listingblock">
 <div class="content">
 <pre>STATISTICS:
+  Total Packets received                   : 17493
+  Dropped packets at sniffer    (overload) : 0
   Total Packets processed                  : 17493
+  Dropped Matcher messages      (overload) : 0
+  Discarded C-DNS messages      (sampling) : 0
   Processed DNS messages           (C-DNS) : 16529
   Matched DNS query/response pairs (C-DNS) : 8263
   Unmatched DNS queries            (C-DNS) : 2
@@ -3597,9 +3647,13 @@ a <em>compactor</em> extension to the C-DNS RFC format.
   Malformed DNS messages           (C-DNS) : 2
   Non-DNS packets                          : 161
   Out-of-order DNS query/responses         : 0
-  Dropped C-DNS items (overload)           : 0
-  Dropped raw PCAP packets (overload)      : 0
-  Dropped non-DNS packets (overload)       : 0</pre>
+  Dropped raw PCAP packets      (overload) : 0
+  Dropped non-DNS packets       (overload) : 0
+
+PCAP STATISTICS:
+  Packets received               (libpcap) : 17493
+  Packets dropped at i/f         (libpcap) : 0
+  Packets dropped in kernel      (libpcap) : 0</pre>
 </div>
 </div>
 <div class="admonitionblock note">
@@ -3614,6 +3668,9 @@ underlying <em>libpcap</em> library. When under load, this may not reflect actua
 </td>
 </tr>
 </table>
+</div>
+<div class="paragraph">
+<p>When processing from capture files, the <code>PCAP STATISTICS</code> will all be 0.</p>
 </div>
 <div class="paragraph">
 <p>And finally counts of occurrences of various events recorded, and associated
@@ -3804,8 +3861,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.1-beta1<br>
-Last updated 2021-08-23 17:06:24 +0100
+Version 1.2.1-beta2<br>
+Last updated 2021-09-23 14:55:16 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
