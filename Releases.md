@@ -1,3 +1,21 @@
+### 2021-09-23: v1.2.1-beta2 is released
+
+* _Download_: [dns-stats-compactor-1.2.1-beta2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1-beta2.tar.gz)
+* _SHA256_: ```7e333adbc2d88e2cdacef85b5a2a5ef7b6e65865fc4d90c25d8768aeeca275cd```
+
+* _Changelog_:
+
+  * Bump the private version because schema extended with new stats.
+  * Add new stats to C-DNS: sniffer drops, matcher drops and sampling discards,
+  and 3 libpcap stats. The libpcap stats should not be considered reliable and 
+  provided for information only. 
+  * Fix file durations for files with more than one C-DNS block in them so high
+  traffic rates can be correctly calculated from the statistics.
+  * Constrain size of matcher queue to reduce memory consumption when 
+  dropping/sampling.
+  * Add `-D` option (--relaxed-mode). With this option a warning (not an error) is 
+  issued for unrecognized command line and config file options. 
+
 ### 2021-08-25: v1.2.1-beta1 is released
 
 * _Download_: [dns-stats-compactor-1.2.1-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1-beta1.tar.gz)
