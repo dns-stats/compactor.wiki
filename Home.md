@@ -25,9 +25,9 @@ See [[About]] for more details.
 
 #### Unstable
 
-**Update 2021-09-23**
+**Update 2022-01-18**
 
-1.2.1-beta2: This release mainly adds new statistics to show the compactor behaviour when overloaded.
+1.2.1-rc1: This release mainly adds new statistics to show the compactor behaviour when overloaded.
 
 ### Documentation and Installation
 
@@ -35,7 +35,7 @@ For the production release see the [PDF User Guide](https://github.com/dns-stats
 
 Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-beta2.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-beta2.html).
+For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-rc1.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-rc1.html).
 
 ### Distribution Packages
 
