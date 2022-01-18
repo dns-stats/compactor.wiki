@@ -1,3 +1,21 @@
+### 2022-01-18: v1.2.1-rc1 is released
+
+* _Download_: [dns-stats-compactor-1.2.1-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1-rc1.tar.gz)
+* _SHA256_: ```c9b50dce96155f6282e25d4e0f4f9db92c3508b27585e57a27b643ab218ba708```
+
+* _Changelog_:
+
+  * Modify the format output by the debug option `--debug-qr` to be more human
+  readable (`--debug-dns` output is left unchanged).
+  * Fix 2 minor bugs where an incorrect start time could be written to the CDNS
+  file, resulting in a negative file duration.
+  * Documentation: correct the dependency list.
+  * Fix build issue when using `configure --disable-pseudo-anonymisation`. Thanks
+  Sean Burford for reporting this.
+  * Add example docker image as a submodule in `contrib/dns-stats-docker`. Thanks 
+  to Sean Burford for providing this.
+
+
 ### 2021-09-23: v1.2.1-beta2 is released
 
 * _Download_: [dns-stats-compactor-1.2.1-beta2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1-beta2.tar.gz)
