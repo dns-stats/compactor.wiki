@@ -444,7 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.1-beta2</span>
+<span id="revnumber">version 1.2.1-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -1033,6 +1033,10 @@ source, see the documentation for those items.</p>
   with the 2011 ISO standard, otherwise C&#43;&#43;11.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">pkg-config</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Used for dependency management.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-log</code></p></td>
 <td class="tableblock halign-left valign-middle" rowspan="5"><p class="tableblock">Several libraries from <a href="http://www.boost.org">Boost
   C&#43;&#43;</a> are required. Depending on your system, it may be possible to
@@ -1053,39 +1057,39 @@ source, see the documentation for those items.</p>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-iostreams</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>boost-filesystem</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>liblzma</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">The compression library from <a href="http://tukaani.org/xz/">XZ utils</a>.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libpcap</code></p></td>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Library for capturing network traffic <a href="http://www.tcpdump.org/" class="bare">http://www.tcpdump.org/</a>.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Library for capturing network traffic <a href="http://www.tcpdump.org/" class="bare">http://www.tcpdump.org/</a>.</p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtcmalloc-minimal4</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">Optionally, on systems such as Linux where
   it&#8217;s available, <code>tcmalloc</code> from the
   <a href="http://goog-perftools.sourceforge.net/doc/tcmalloc.html">Google
   performance tools</a> gives a notable performance boost over standard
   <code>glibc</code> <code>malloc</code>. If not present, the build will use the standard
   system <code>malloc</code>.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtins</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libtins</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">Networking functions library. <a href="http://libtins.github.io/" class="bare">http://libtins.github.io/</a>.
 See  <a href="#libtins">Pre-requisites</a> if there is no package for your OS.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>openssl</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>openssl</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">Cryptography library, used in pseudo-anonymisation.
 <a href="http://www.openssl.org/" class="bare">http://www.openssl.org/</a>.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libctemplate</code></p></td>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Text templating system. <a href="https://github.com/OlafvdSpek/ctemplate" class="bare">https://github.com/OlafvdSpek/ctemplate</a>.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Text templating system. <a href="https://github.com/OlafvdSpek/ctemplate" class="bare">https://github.com/OlafvdSpek/ctemplate</a>.</p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libmaxminddb</code></p></td>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">MaxMind GeoIP reader. <a href="https://github.com/maxmind/libmaxminddb" class="bare">https://github.com/maxmind/libmaxminddb</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -3861,8 +3865,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.1-beta2<br>
-Last updated 2021-09-23 14:55:16 +0100
+Version 1.2.1-rc1<br>
+Last updated 2022-01-18 13:36:06 UTC
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
