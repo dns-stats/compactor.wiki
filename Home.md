@@ -25,9 +25,9 @@ See [[About]] for more details.
 
 #### Unstable
 
-**Update 2022-01-18**
+**Update 2022-02-21**
 
-1.2.1-rc1: This release mainly adds new statistics to show the compactor behaviour when overloaded.
+1.2.1-rc2: This release mainly adds new statistics to show the compactor behaviour when overloaded, and also updates the file handling behaviour on interrupt.
 
 ### Documentation and Installation
 
