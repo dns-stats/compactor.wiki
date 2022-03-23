@@ -19,27 +19,19 @@ See [[About]] for more details.
 
 #### Production
 
-**Update 2021-05-07**
+**Update 2022-03-23**
 
-1.2.0: This release adds the  capability to capture from DNSTAP, either over a Unix socket or from a file.
-
-#### Unstable
-
-**Update 2022-02-21**
-
-1.2.1-rc2: This release mainly adds new statistics to show the compactor behaviour when overloaded, and also updates the file handling behaviour on interrupt.
+1.2.1: This release makes minor updates to how compactor behaves under overload and how files are handled on interrupt. It also adds more detailed logging and stats. 
 
 ### Documentation and Installation
 
-For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0.pdf) which includes detailed installation instructions.
+For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.pdf) which includes detailed installation instructions.
 
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.0.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
-
-For the experimental release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-rc2.pdf) or download the [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1-rc2.html).
+Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
 ### Distribution Packages
 
-Debian packages for the production 1.2.0 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+Debian packages for the production 1.2.1 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
 
 Debian packages for experimental releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
 
