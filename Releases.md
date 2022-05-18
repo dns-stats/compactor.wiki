@@ -1,3 +1,17 @@
+### 2022-05-18: v1.2.2-beta1 is released
+
+* _Download_: [dns-stats-compactor-1.2.2-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.2-beta1.tar.gz)
+* _SHA256_: ```351ceafa1301d5cf806f682320f4ff3ac3a52e0fd2f492a937dc5c1f925eef3c```
+
+* _Changelog_:
+
+     * Provide a mechanism to force a C-DNS file rollover via a SIGUSR1 signal to 
+        compactor. See [KNOWN_ISSUES](https://github.com/dns-stats/compactor/blob/master/KNOWN_ISSUES.txt) for more info on file rollover issues. This change
+        does not effect PCAP file rollovers. NOTE: this can result in a C-DNS file 
+        containing no DNS messages being produced.
+     * Update Catch from 2.13.2 to 2.13.9 (Thanks LeSuisse)
+
+
 ### 2022-03-23: v1.2.1 is released
 
 * _Download_: [dns-stats-compactor-1.2.1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.1.tar.gz)
