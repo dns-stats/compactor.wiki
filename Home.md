@@ -23,17 +23,25 @@ See [[About]] for more details.
 
 1.2.1: This release makes minor updates to how compactor behaves under overload and how files are handled on interrupt. It also adds more detailed logging and stats. 
 
+#### Development
+
+**Update 2022-05-18**
+
+1.2.2-beta1: This release introduces an alternative way to manage file rotation by sending a user signal to `compactor`.
+
 ### Documentation and Installation
 
 For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.pdf) which includes detailed installation instructions.
 
 Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
+For the latest development releases see [PDF User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-beta1.pdf) and [HTML User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-beta1.html)
+
 ### Distribution Packages
 
 Debian packages for the production 1.2.1 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
 
-Debian packages for experimental releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
+Debian packages for development releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
 
 ### Code
 - [Browse the code on GitHub](https://github.com/dns-stats/compactor)
