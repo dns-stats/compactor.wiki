@@ -1,7 +1,7 @@
 ### 2022-05-18: v1.2.2-beta1 is released
 
 * _Download_: [dns-stats-compactor-1.2.2-beta1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.2-beta1.tar.gz)
-* _SHA256_: ```351ceafa1301d5cf806f682320f4ff3ac3a52e0fd2f492a937dc5c1f925eef3c```
+* _SHA256_: ```e6df009df3e3917aa21a9eb2359e8adf6d69ebb76ce4f7031134ec9168643ff8```
 
 * _Changelog_:
 
