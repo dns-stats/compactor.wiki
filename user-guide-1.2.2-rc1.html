@@ -444,7 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.2-beta1</span>
+<span id="revnumber">version 1.2.2-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -604,9 +604,9 @@ under the <a href="https://mozilla.org/MPL/2.0">Mozilla Public License v2.0</a>.
 <li>
 <p><em>compactor</em>. Similar in usage to the well-known
 <a href="http://www.tcpdump.org"><em>tcpdump</em></a> utility, <em>compactor</em> reads traffic
-from one or more network interfaces and writes selected details to
+from one or more network interfaces (or a DNSTAP socket) and writes selected details to
 C-DNS and PCAP output files. <em>compactor</em> can also read and convert
-pre-recorded PCAP files.</p>
+pre-recorded PCAP files or DNSTAP files.</p>
 </li>
 <li>
 <p><em>inspector</em>. Reconstructs network traffic from C-DNS files produced
@@ -638,11 +638,14 @@ are significantly smaller than PCAP files containing the same
 traffic.  See <a href="#_c_dns_format">C-DNS Format</a>.</p>
 </li>
 <li>
-<p>'Ignored' traffic. These contain captured non-DNS and malformed DNS packets in PCAP format.</p>
+<p>'Ignored' traffic. When capturing from the network, these contain captured
+non-DNS and malformed DNS packets in PCAP format. <em>Ignored</em> traffic is not
+available when capturing from DNSTAP.</p>
 </li>
 <li>
-<p>'Raw' traffic. These contain all packets in the captured traffic in
-PCAP format. They are similar to files produced by <em>tcpdump</em>.</p>
+<p>'Raw' traffic. When capturing from the network, these contain all packets in
+the captured traffic in PCAP format. They are similar to files produced by
+<em>tcpdump</em>. <em>Raw</em> traffic is not available when capturing from DNSTAP.</p>
 </li>
 </ul>
 </div>
@@ -746,14 +749,16 @@ with their <em>compactor</em> key values in parenthesis.</p>
 <li>
 <p><em>compactor-end-time</em> (-1): if the block rolled over (i.e. a new incoming data caused
 collection to begin a new block), the timestamp of that new data is recorded as
-the end time of the (older) block. If collection from an interface stops, the time
-collection stops is recorded as the end time of the block.</p>
+the end time of the (older) block. If collection from an interface or DNSTAP stops, the time
+collection stops is recorded as the end time of the block.  No end
+time is recorded when reading a PCAP or DNSTAP file.</p>
 </li>
 <li>
 <p><em>compactor-start-time</em> (-2): if the block rolled over (i.e. a new incoming data caused
 collection to begin a new block), the timestamp of that new data is recorded as
-the start time of the (newer) block. If collection from an interface starts, the time
-collection starts is recorded as the start time of the block.</p>
+the start time of the (newer) block. If collection from an interface or DNSTAP starts, the time
+collection starts is recorded as the start time of the block. No start
+time is recorded when reading a PCAP or DNSTAP file.</p>
 </li>
 </ul>
 </div>
@@ -830,12 +835,12 @@ by <em>compactor</em> because they could not be processed for matching quickly e
 <p>Malformed packet data recorded directly into C-DNS.</p>
 </li>
 <li>
-<p>qr-type field</p>
-</li>
-<li>
-<p>response-processing-data field</p>
+<p><code>response-processing-data</code> field</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>In addition, note that the <code>qr-type</code> field is only present when reading from DNSTAP.</p>
 </div>
 </td>
 </tr>
@@ -938,8 +943,7 @@ from <code>ppa:dns-stats/compactor-focal</code>.</p>
 <div class="paragraph">
 <p>Both <em>compactor</em> and <em>inspector</em> use
 <a href="https://libtins.github.io/">libtins</a> for various network related
-functions. There is no suitable pre-packaged version for Ubuntu Xenial, so
-a package is supplied along with the DNS-STATS packages. It will be installed
+functions. It will be installed
 as a pre-requisite package automatically.</p>
 </div>
 </div>
@@ -1094,6 +1098,10 @@ See  <a href="#libtins">Pre-requisites</a> if there is no package for your OS.</
 <tr>
 <td class="tableblock halign-left valign-middle"><p class="tableblock"><code>libmaxminddb</code></p></td>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">MaxMind GeoIP reader. <a href="https://github.com/maxmind/libmaxminddb" class="bare">https://github.com/maxmind/libmaxminddb</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>protobuf</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Google Protocol Buffers library. <a href="https://developers.google.com/protocol-buffers" class="bare">https://developers.google.com/protocol-buffers</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -2267,12 +2275,12 @@ compactor&#8217;s use of memory and CPU.</p>
 <h4 id="_linux_with_systemd">3.4.1. Linux with <code>systemd</code></h4>
 <div class="paragraph">
 <p>By default, <a href="http://releases.ubuntu.com/16.04/">Ubuntu 16.04 LTS 'Xenial
-Xerus'</a> uses <code>systemd</code>.</p>
+Xerus'</a> and later releases use <code>systemd</code>.</p>
 </div>
 <div class="sect4">
 <h5 id="_running_as_a_daemon">3.4.1.1. Running as a daemon</h5>
 <div class="paragraph">
-<p>Binary packages for Ubuntu 16.04 include a <code>systemd</code> service file with
+<p>Binary packages for Ubuntu include a <code>systemd</code> service file with
 the setup information required to run <em>compactor</em> as a daemon.</p>
 </div>
 <div class="paragraph">
@@ -2330,7 +2338,7 @@ configuration has been set up <em>compactor</em>  can be run as a service or dae
 <h4 id="_linux_with_systemd_2">4.1.1. Linux with <code>systemd</code></h4>
 <div class="paragraph">
 <p>By default, <a href="http://releases.ubuntu.com/16.04/">Ubuntu 16.04 LTS 'Xenial
-Xerus'</a> uses <code>systemd</code>.</p>
+Xerus'</a> and later releases use <code>systemd</code>.</p>
 </div>
 <div class="paragraph">
 <p><em>compactor</em>  service is a standard <code>systemd</code> service. It can be manually
@@ -2964,10 +2972,24 @@ another DNS packet is seen or b) in the case of PCAP output any packet is seen.<
 </div>
 <div class="paragraph">
 <p>Alternatively a C-DNS file rotation can be forced by sending a SIGUSR1 to
-<code>compactor</code>, but it is recommended to use either the configuration parameters
-OR an external signal to trigger file rotation (to avoid a race condition). The
-file rotation mechanism is under review and may be further updated in a coming
-release.</p>
+<code>compactor</code>, however it is recommended to either</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>rely on just the file rotation configuration parameters OR</p>
+</li>
+<li>
+<p>to override the internally triggered rotation with an external signal sent at
+a period much shorter then the file-rotation-period (which defaults to 300s)</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The second mechanism must be used with care to avoid a race condition because
+the internal triggering cannot currently be disabled if the filename contains a
+timestamp. The file rotation mechanism is under review and may be further
+updated in a coming release.</p>
 </div>
 </td>
 </tr>
@@ -3917,8 +3939,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.2-beta1<br>
-Last updated 2022-05-18 14:11:30 +0100
+Version 1.2.2-rc1<br>
+Last updated 2022-05-26 09:26:32 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
