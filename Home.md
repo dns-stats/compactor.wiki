@@ -19,29 +19,29 @@ See [[About]] for more details.
 
 #### Production
 
-**Update 2022-03-23**
+**Update 2022-07-11**
 
-1.2.1: This release makes minor updates to how compactor behaves under overload and how files are handled on interrupt. It also adds more detailed logging and stats. 
-
-#### Development
-
-**Update 2022-05-126**
-
-1.2.2-rc1: This release introduces an alternative way to manage file rotation by sending a user signal to `compactor`.
+1.2.2: This release introduces an alternative way to manage file rotation by sending a user signal to `compactor`.
 
 ### Documentation and Installation
 
-For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.pdf) which includes detailed installation instructions.
+For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2.pdf) which includes detailed installation instructions.
 
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.1.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
+Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the latest development releases see [PDF User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-rc1.pdf) and [HTML User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-rc1.html)
+<!-- For the latest development releases see [PDF User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-rc1.pdf) and [HTML User Guide - 1.2.2-beta1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2-rc1.html) -->
 
 ### Distribution Packages
 
-Debian packages for the production 1.2.1 release are available from [ppa:dns-stats/compactor](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor).
+Debian packages for the production 1.2.2 release are available from 
 
-Debian packages for development releases are available from [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable).
+* [ppa:dns-stats/compactor-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-bionic)
+* [ppa:dns-stats/compactor-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-focal)
+
+Debian packages for development releases are available from 
+
+* [ppa:dns-stats/compactor-unstable-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-bionic)
+* [ppa:dns-stats/compactor-unstable-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-focal)
 
 ### Code
 - [Browse the code on GitHub](https://github.com/dns-stats/compactor)

@@ -1,3 +1,13 @@
+### 2022-07-11: v1.2.2 is released
+
+* _Download_: [dns-stats-compactor-1.2.2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.2.tar.gz)
+* _SHA256_: ```aeb344658ba74c59278bacc6dbb53eaa99d0c6650021abd8cf4c75d67c2bfa64```
+
+* _Changelog_:
+
+    * Minor documentation updates since rc1
+
+
 ### 2022-05-26: v1.2.2-rc1 is released
 
 * _Download_: [dns-stats-compactor-1.2.2-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.2-rc1.tar.gz)
@@ -5,9 +15,9 @@
 
 * _Changelog_:
 
-      * Extend SIGUSR1 mechanism to DNSTAP capture
-      * Align DNSTAP stats logging better with network capture stats logging
-      * Various minor updates to documentation
+    * Extend SIGUSR1 mechanism to DNSTAP capture
+    * Align DNSTAP stats logging better with network capture stats logging
+    * Various minor updates to documentation
 
 
 ### 2022-05-18: v1.2.2-beta1 is released

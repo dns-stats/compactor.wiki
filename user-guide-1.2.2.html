@@ -444,7 +444,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@dns-stats.org">dns-stats-users@dns-stats.org</a></span><br>
-<span id="revnumber">version 1.2.2-rc1</span>
+<span id="revnumber">version 1.2.2</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -917,20 +917,17 @@ resources used by compressing raw PCAP.</p>
 <div class="sect2">
 <h3 id="_installing_from_packages">2.1. Installing from packages</h3>
 <div class="paragraph">
-<p>Binary install packages are available from a
-<a href="https://launchpad.net">Launchpad</a> PPA (Personal Package Archive)
-<code>ppa:dns-stats/compactor-bionic</code> for</p>
+<p>Binary install packages are available from the <a href="https://launchpad.net/~dns-stats">dns-stats Launchpad PPA</a> (Personal Package Archive)</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><a href="http://releases.ubuntu.com/18.04/">Ubuntu 18.04 LTS 'Bionic Beaver'</a></p>
+<p><code>ppa:dns-stats/compactor-bionic</code> for <a href="http://releases.ubuntu.com/18.04/">Ubuntu 18.04 LTS 'Bionic Beaver'</a></p>
+</li>
+<li>
+<p><code>ppa:dns-stats/compactor-focal</code>  for <a href="http://releases.ubuntu.com/20.04/">Ubuntu 20.04 LTS 'Focal Fossa'</a></p>
 </li>
 </ul>
-</div>
-<div class="paragraph">
-<p>Experimental packages for Ubuntu 20.04 are also available for early testing
-from <code>ppa:dns-stats/compactor-focal</code>.</p>
 </div>
 <div class="sect3">
 <h4 id="_ubuntu_packages">2.1.1. Ubuntu packages</h4>
@@ -954,7 +951,7 @@ as a pre-requisite package automatically.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>sudo add-apt-repository ppa:dns-stats/compactor
+<pre>sudo add-apt-repository ppa:dns-stats/compactor-&lt;ubuntu_release&gt;
 sudo apt update</pre>
 </div>
 </div>
@@ -3939,8 +3936,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.2-rc1<br>
-Last updated 2022-05-26 09:26:32 +0100
+Version 1.2.2<br>
+Last updated 2022-07-11 14:18:20 +0100
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>
