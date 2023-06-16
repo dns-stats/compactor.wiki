@@ -1,3 +1,12 @@
+### 2023-06-15: v1.2.3-rc1 is released
+
+* _Download_: [dns-stats-compactor-1.2.3-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.3-rc1.tar.gz)
+* _SHA256_: ```9b6a3d426e430d13be9859957775ec5fc0ff307d56dd07f6b206c366b3f140fa```
+
+* _Changelog_:
+
+    * Extend template backend to write EDNS OPT codes
+
 ### 2022-07-11: v1.2.2 is released
 
 * _Download_: [dns-stats-compactor-1.2.2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.2.tar.gz)
