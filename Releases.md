@@ -1,3 +1,15 @@
+### 2023-07-10: v1.2.3-rc2 is released
+
+* _Download_: [dns-stats-compactor-1.2.3-rc2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.3-rc2.tar.gz)
+* _SHA256_: ```1360751f05853aacfab2590dbc79d23b3c436a0af5a67b96cfeea56b4042cb2d```
+
+* _Changelog_:
+
+    * Update m4 macros to remove build warnings on Ubuntu Jammy
+    * Inspector: Update pseudoanonymisation code for OpenSSL 3.0 to remove warnings
+      about deprecated functions on Ubuntu Jammy
+
+
 ### 2023-06-15: v1.2.3-rc1 is released
 
 * _Download_: [dns-stats-compactor-1.2.3-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.3-rc1.tar.gz)

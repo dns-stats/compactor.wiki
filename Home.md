@@ -25,9 +25,9 @@ See [[About]] for more details.
 
 #### Development
 
-**Update 2023-06-15**
+**Update 2023-07-10**
 
-1.2.3-rc1: This release extends the template backend to export EDNS OPT codes.
+1.2.3-rc2: Updates for Ubuntu Jammy compatibility
 
 An experimental jammy package is also available at:
 * [ppa:dns-stats/compactor-unstable-jammy](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-jammy)
@@ -38,7 +38,7 @@ For the production release see the [PDF User Guide](https://github.com/dns-stats
 
 Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the latest development releases see [PDF User Guide - 1.2.3-rc](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc1.pdf) and [HTML User Guide - 1.2.3-rc1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc1.html) -->
+For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.html)
 
 ### Distribution Packages
 
