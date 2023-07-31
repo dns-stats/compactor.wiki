@@ -19,26 +19,23 @@ See [[About]] for more details.
 
 #### Production
 
-**Update 2022-07-11**
+**Update 2022-07-31**
 
-1.2.2: This release introduces an alternative way to manage file rotation by sending a user signal to `compactor`.
+1.2.3: This release adds EDNS0 OPT output to the `inspector` template backend and updates for Jammy compatibility
 
-#### Development
+<!-- #### Development
 
 **Update 2023-07-10**
 
-1.2.3-rc2: Updates for Ubuntu Jammy compatibility
-
-An experimental jammy package is also available at:
-* [ppa:dns-stats/compactor-unstable-jammy](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-jammy)
+1.2.3-rc2: Updates for Ubuntu Jammy compatibility -->
 
 ### Documentation and Installation
 
-For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2.pdf) which includes detailed installation instructions.
+For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) which includes detailed installation instructions.
 
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.2.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
+Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
 
-For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.html)
+<!-- For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.html) -->
 
 ### Distribution Packages
 
@@ -46,6 +43,7 @@ Debian packages for the production 1.2.2 release are available from
 
 * [ppa:dns-stats/compactor-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-bionic)
 * [ppa:dns-stats/compactor-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-focal)
+* [ppa:dns-stats/compactor-jammy](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-jammy)
 
 Debian packages for development releases are available from 
 
