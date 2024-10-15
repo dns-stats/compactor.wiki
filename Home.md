@@ -31,11 +31,9 @@ See [[About]] for more details.
 
 ### Documentation and Installation
 
-For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) which includes detailed installation instructions.
+For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) or the [HTML User Guide](https://html-preview.github.io/?url=https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.html) which includes detailed installation instructions or the.
 
-Or download this nicer [HTML User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.html) to view offline (since the GitHub wiki will only show this as raw HTML - we are working on a better website!).
-
-<!-- For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.html) -->
+<!-- For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.3.html) -->
 
 ### Distribution Packages
 
