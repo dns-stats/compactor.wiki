@@ -37,7 +37,7 @@ For the production release see the [PDF User Guide](https://github.com/dns-stats
 
 ### Distribution Packages
 
-Debian packages for the production 1.2.2 release are available from 
+Debian packages for the production 1.2.3 release are available from 
 
 * [ppa:dns-stats/compactor-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-bionic)
 * [ppa:dns-stats/compactor-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-focal)
