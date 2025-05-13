@@ -19,7 +19,7 @@ See [[About]] for more details.
 
 #### Production
 
-**Update 2022-07-31**
+**Update 2023-07-31**
 
 1.2.3: This release adds EDNS0 OPT output to the `inspector` template backend and updates for Jammy compatibility
 
