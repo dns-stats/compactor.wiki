@@ -1,3 +1,26 @@
+### 2026-03-19: v1.2.4~rc1 is released
+
+* _Download_: [dns-stats-compactor-1.2.4-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.4-rc1.tar.gz)
+* _SHA256_: ```17f3b4783516b65a6c74271d36862de27a2e3f3f93d763600366633b34cd6180```
+
+* _Changelog_:
+
+    * Compactor: Extend the DNSFlags field to include the DE bit to support data
+      gathering for DELEG activities: https://datatracker.ietf.org/doc/draft-ietf-deleg/
+      For completeness this field now includes the response DO bit, the query and
+      response CO bit and the query and response DE bit.
+    * Compactor: Refactor of packet statistics logging to now additionally 
+      support logging in JSON format using the `--log-network-stats-json` 
+      option. Requires additional dependency on `nlohmann/json`.
+    * Compactor: Workarounds for known `libtins` serialization issue of certain 
+      TCP Options, see KNOWN ISSUES.
+    * Compactor: Fix for behaviour on libpcap 1.10.2 and later where pcap_breakloop()
+      no longer causes a return from the capture loop until another packet arrives
+    * Fix for tshark test failures with Wireshark 4.6.0 to close
+      https://github.com/dns-stats/compactor/issues/92
+    * Minor updates for Noble support and to improve CPP check results
+    * Update golden cbor2diag output for newer versions. Thanks amesgen.
+
 ### 2023-07-31: v1.2.3 is released
 
 * _Download_: [dns-stats-compactor-1.2.3.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.3.tar.gz)
