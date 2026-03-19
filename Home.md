@@ -23,29 +23,32 @@ See [[About]] for more details.
 
 1.2.3: This release adds EDNS0 OPT output to the `inspector` template backend and updates for Jammy compatibility
 
-<!-- #### Development
+#### Development
 
-**Update 2023-07-10**
+**Update 2026-03-19**
 
-1.2.3-rc2: Updates for Ubuntu Jammy compatibility -->
+1.2.4~rc1: Various improvements - capture of new EDNS0 flags, JSON stats logging, bug fixes. Noble support.
 
 ### Documentation and Installation
 
 For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) or the [HTML User Guide](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.3.html) which includes detailed installation instructions or the.
 
-<!-- For the latest development releases see [PDF User Guide - 1.2.3-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3-rc2.pdf) and [HTML User Guide - 1.2.3-rc2](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.3.html) -->
+For the latest development releases see [PDF User Guide - 1.2.4-rc1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.4-rc1.pdf) and [HTML User Guide - 1.2.4-rc1](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.4-rc1.html) 
 
 ### Distribution Packages
 
-Debian packages for the production 1.2.3 release are available from 
+Debian packages for the STABLE production 1.2.3 release are available from 
 
 * [ppa:dns-stats/compactor-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-bionic)
 * [ppa:dns-stats/compactor-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-focal)
 * [ppa:dns-stats/compactor-jammy](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-jammy)
 
-Debian packages for development releases are available from 
+Debian packages for UNSTABLE development releases are available from 
 
-* [ppa:dns-stats/compactor-unstable-bionic](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-bionic)
+* [ppa:dns-stats/compactor-unstable](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable)
+
+For backwards compatibility these UNSTABLE releases are also available from
+
 * [ppa:dns-stats/compactor-unstable-focal](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-focal)
 * [ppa:dns-stats/compactor-unstable-jammy](https://launchpad.net/~dns-stats/+archive/ubuntu/compactor-unstable-jammy)
 
