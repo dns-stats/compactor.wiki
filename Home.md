@@ -25,15 +25,15 @@ See [[About]] for more details.
 
 #### Development
 
-**Update 2026-03-19**
+**Update 2026-05-12**
 
-1.2.4~rc1: Various improvements - capture of new EDNS0 flags, JSON stats logging, bug fixes. Noble support.
+1.2.4~rc2: Minor bug fixes
 
 ### Documentation and Installation
 
 For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) or the [HTML User Guide](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.3.html) which includes detailed installation instructions or the.
 
-For the latest development releases see [PDF User Guide - 1.2.4-rc1](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.4-rc1.pdf) and [HTML User Guide - 1.2.4-rc1](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.4-rc1.html) 
+For the latest development releases see [PDF User Guide - 1.2.4-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.4-rc2.pdf) and [HTML User Guide - 1.2.4-rc2](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.4-rc2.html) 
 
 ### Distribution Packages
 
@@ -67,7 +67,8 @@ The 0.12 release is maintained from the 0.12 branch.
 
 * Report a bug via the [issue tracker](https://github.com/dns-stats/compactor/issues).
 * Request a feature via the [issue tracker](https://github.com/dns-stats/compactor/issues)
-* Join the [dns-stats-users](https://mm.dns-stats.org/mailman/listinfo/dns-stats-users) mailing list.
+* Join the [dns-stats-users](https://lists.icann.org/postorius/lists/dns-stats-users.icann.org/) mailing list (note that as of March 2026 this list has moved to a new home at `dns-stats-users@icann.org`).
+
 
 ### Contributors
 

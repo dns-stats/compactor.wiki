@@ -1,3 +1,15 @@
+### 2026-05-12: v1.2.4~rc2 is released
+
+* _Download_: [dns-stats-compactor-1.2.4-rc2.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.4-rc2.tar.gz)
+* _SHA256_: ```e495125cc571623ffbe923e27e732eeeac2eac976d45279fdfdb66627e120c41```
+
+
+* Compactor: Fix issue where incorrectly formatted config file meant
+  `--help` and `--version` commands did not return correctly.
+* Fix deprecated build warning about literal operators
+* Update address of users mailing list
+
+
 ### 2026-03-19: v1.2.4~rc1 is released
 
 * _Download_: [dns-stats-compactor-1.2.4-rc1.tar.gz](https://github.com/dns-stats/compactor/wiki/releases/dns-stats-compactor-1.2.4-rc1.tar.gz)
