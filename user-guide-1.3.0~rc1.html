@@ -442,7 +442,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="details">
 <span id="author" class="author">DNS-STATS</span><br>
 <span id="email" class="email"><a href="mailto:dns-stats-users@icann.org">dns-stats-users@icann.org</a></span><br>
-<span id="revnumber">version 1.2.4-rc2</span>
+<span id="revnumber">version 1.3.0-rc1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -725,15 +725,14 @@ with the following changes:</p>
 <p>A private version ID of 4 is present.</p>
 </li>
 <li>
-<p>The <em>DNSFlags</em> field defined in Section 7.3.2.3.2 of RFC 8618 is extended in the
-following ways (see the c-dns.cddl file):</p>
+<p>If the <code>extended-qrsig-mode</code> flag is set to <code>true</code>, the <em>DNSFlags</em> field defined in Section 7.3.2.3.2 of RFC 8618 is extended as described below (see the c-dns.cddl file). Note that the default value of that flag is <code>false</code> since versions before 1.3.0 cannot read C-DNS files with those additional fields present (due to a restriction in the <code>compactor</code> implementation in 1.2.3 and earlier). See KNOWN ISSUES for more details.</p>
 <div class="ulist">
 <ul>
 <li>
-<p>The value of the respose DO bit is included</p>
+<p>The value of the response DO bit is included</p>
 </li>
 <li>
-<p>The values of the query and response CO (RFC 9824) bits are included</p>
+<p>The values of the query and response CO bits (RFC 9824) are included</p>
 </li>
 <li>
 <p>The values of the query and response DE bits (<a href="https://datatracker.ietf.org/doc/draft-ietf-deleg/" class="bare">https://datatracker.ietf.org/doc/draft-ietf-deleg/</a>)
@@ -742,6 +741,18 @@ adding these flags, we include them to aid with data gathering whilst experiment
 </li>
 </ul>
 </div>
+</li>
+<li>
+<p>A change is made to the default behaviour with respect to capture of EDNS0
+DNS COOKIE client option data (RFC7873) in the OPT data of the Query/Response
+signature. Previous to version 1.3.0 the full query OPT RR data was stored in
+the QRsignature structure, which effectively created a unique signature for
+each query that contained a cookie option. From that release the default is
+to replace the real client cookie request contents with just a client cookie
+field with the client cookie data containing only zeros. This is to reduce
+the number of unique QRsignatures and therefore file sizes. The previous
+behaviour can be re-instated with the <code>real-cookie-in-qrsig</code> configuration
+option.</p>
 </li>
 <li>
 <p>Some <em>compactor</em> implementation-specific entries are added
@@ -1499,6 +1510,17 @@ ignored-pcap=/usr/local/var/lib/dns-stats-compactor/pcap/ignored/%Y%m%d-%H%M%S_%
 # If no include is specified then no optional sections are captured. 
 include=all
 
+# Write files that collect additional elements of the QR signature (CO and DE
+# bits). Note that these files CANNOT be read by v1.2.3 or earlier.
+# extended-qrsig-mode=false
+
+# Write the full EDNS0 DNS COOKIE option data into the Query/Response signature field. 
+# real-cookie-in-qr-sig=false
+
+# Also write the full query OPT RR into the additional section. This requires that the additional
+# section is separately configured to be captures via `include` options or the `excluded_fields` file.
+# query-opt-in-additional=false
+
 # maximum number of compression threads.
 # max-compression-threads=2
 
@@ -1786,6 +1808,33 @@ option will be omitted from DNS messages). Note that the first question is
 ALWAYS included, but only <em>TYPE</em> nominated using the RR type name (in upper
 case) will be included in any other question and in any Answer, Authority or
 Additional section. This argument can be given multiple times.</p>
+</dd>
+<dt class="hdlist1"><strong>--extended-qrsig-mode</strong></dt>
+<dd>
+<p>Write files that collect additional elements of the QR signature (CO and DE
+bits). Note that these files CANNOT be read by v1.2.3 and earlier where the
+QR Signature was assumed to be fixed. The default for this value is <code>false</code>
+in v1.3.0 but may be changed in future. See KNOWN ISSUES.</p>
+</dd>
+<dt class="hdlist1"><strong>--real-cookie-in-qr-sig</strong></dt>
+<dd>
+<p>Write the full EDNS0 DNS COOKIE option data into the Query/Response
+signature field. Prior to release 1.3.0 this was the default, but
+effectively created a unique signature per query that contained a cookie.
+From release 1.3.0 the new default is to replace the DNS COOKIE option data
+with just a client cookie with a cookie value of all zeros.</p>
+</dd>
+<dt class="hdlist1"><strong>--query-opt-in-additional</strong></dt>
+<dd>
+<p>Also write the full query OPT RR into the additional section. Virtually all
+the information in the query OPT RR is stored directly in specific fields in
+the Query/Response signature but this option forces the full OPT RR to ALSO
+be written into the additional section (if that section is configured to be
+captured). This can be useful to capture e.g. new flags in the EDNS0 flags
+field before they are added to the C-DNS definition, or to also capture full
+EDNS0 DNS COOKIE data (as an alternative to using the <code>real-cookie-in-qr-sig</code>
+flag). This requires that the additional section is separately configured to
+be captures via <code>include</code> options or the <code>excluded_fields</code> file.</p>
 </dd>
 <dt class="hdlist1"><strong>--max-block-items</strong> <em>arg</em></dt>
 <dd>
@@ -3719,7 +3768,7 @@ information on <em>compactor</em>  configuration used to capture the data.</p>
   Query options        : Extra questions, Answers, Authorities, Additionals
   Response options     : Extra questions, Answers, Authorities, Additionals
   Accept OPCODEs       : QUERY, IQUERY, STATUS, NOTIFY, UPDATE, DSO
-  Accept RR types      : A, NS, MD, MF, CNAME, SOA, MB, MG, MR, NULL_R, WKS, PTR, HINFO, MINFO, MX, TXT, RP, AFSDB, X25, ISDN, RT, NSAP, NSAP_PTR, SIG, KEY, PX, GPOS, AAAA, LOC, NXT, EID, NIMLOC, SRV, ATMA, NAPTR, KX, CERT, A6, DNAM, SINK, OPT, APL, DS, SSHFP, IPSECKEY, RRSIG, NSEC, DNSKEY, DHCID, NSEC3, NSEC3PARAM, TLSA, HIP, NINFO, RKEY, TALINK, CDS, SPF, UINFO, UID, GID, UNSPEC, NID, L32, L64, LP, EU148, EUI64, TKEY, TSIG, IXFR, AXFR, MAILB, MAILA, TYPE_ANY, URI, CAA, TA</pre>
+  Accept RR types      : A, NS, MD, MF, CNAME, SOA, MB, MG, MR, NULL_R, WKS, PTR, HINFO, MINFO, MX, TXT, RP, AFSDB, X25, ISDN, RT, NSAP, NSAP_PTR, SIG, KEY, PX, GPOS, AAAA, LOC, NXT, EID, NIMLOC, SRV, ATMA, NAPTR, KX, CERT, A6, DNAM, SINK, OPT, APL, DS, SSHFP, IPSECKEY, RRSIG, NSEC, DNSKEY, DHCID, NSEC3, NSEC3PARAM, TLSA, HIP, NINFO, RKEY, TALINK, CDS, SPF, UINFO, UID, GID, UNSPEC, NID, L32, L64, LP, EU148, EUI64, TKEY, TSIG, IXFR, AXFR, MAILB, MAILA, TYPE_ANY, URI, CAA, RESINFO, TA, DLV, DELEG</pre>
 </div>
 </div>
 <div class="paragraph">
@@ -4014,8 +4063,8 @@ pseudo-anonymised address.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.2.4-rc2<br>
-Last updated 2026-06-11 12:38:14 UTC
+Version 1.3.0-rc1<br>
+Last updated 2026-08-31 13:59:10 UTC
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.18.3/highlight.min.js"></script>

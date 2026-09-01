@@ -25,15 +25,15 @@ See [[About]] for more details.
 
 #### Development
 
-**Update 2026-05-12**
+**Update 2026-08-31**
 
-1.2.4~rc2: Minor bug fixes
+1.3.0~rc1: This release fixes a backwards incompatibility when extending the QRSignature field.
 
 ### Documentation and Installation
 
 For the production release see the [PDF User Guide](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.3.pdf) or the [HTML User Guide](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.3.html) which includes detailed installation instructions or the.
 
-For the latest development releases see [PDF User Guide - 1.2.4-rc2](https://github.com/dns-stats/compactor/wiki/user-guide-1.2.4-rc2.pdf) and [HTML User Guide - 1.2.4-rc2](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.2.4-rc2.html) 
+For the latest development releases see [PDF User Guide - 1.3.0-rc1](https://github.com/dns-stats/compactor/wiki/user-guide-1.3.0-rc1.pdf) and [HTML User Guide - 1.3.0-rc1](https://html-preview.github.io/?url=https://raw.githubusercontent.com/wiki/dns-stats/compactor/user-guide-1.3.0-rc1.html) 
 
 ### Distribution Packages
 
